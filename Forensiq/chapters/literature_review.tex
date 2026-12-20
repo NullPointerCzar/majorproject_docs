@@ -1,0 +1,113 @@
+\chapter{Literature Review}
+This chapter reviews related work, underlying theory and the resulting gap.
+
+\section{Related Work}
+\textbf{Process, integrity and datasets.} NIST guidance \citep{kent2006guide},
+textbooks \citep{casey2011digital} and K\"ohn et al.'s process model
+\citep{kohn2013integrated} structure investigation from collection to reporting.
+Chain of custody and integrity remain central \citep{shah2017protecting}: a
+SHA-256 digest shows a file is unchanged, not that its origin is truthful. NIST
+CFTT defines tool test methods \citep{nistcftt}; dataset construction is
+difficult \citep{horsman2021dataset}, motivating ground-truth templates
+\citep{horsman2024template} and isolated stores.
+
+\textbf{Correlation, extraction and resolution.} Most tools handle one source.
+Nor, Abuhmida and Llewellyn automate user-entity correlation across
+investigations \citep{nor2023improving}. NER locates persons and organisations
+\citep{li2022survey}; resolution decides identity \citep{binette2022almost},
+with blocking \citep{papadakis2020blocking} and propagating linkage error
+\citep{christen2012data,kaplan2022practical}. Forensiq combines identifiers,
+fuzzy strings and attributes and routes uncertain candidates to review.
+
+\textbf{Graphs, timelines, anomalies and AI.} NetworkX supports in-memory graph
+analysis \citep{hagberg2008exploring}; DF-graph applies explainable graph
+analysis to communication data \citep{lee2025dfgraph}. Co-occurrence is not a
+relationship, so supported edges cite records, method and confidence. Timeline
+reconstruction orders events \citep{hargreaves2012automated}, but timestamps
+vary in format, zone and accuracy \citep{breitinger2025sok}, requiring explicit
+uncertainty. Automated log analysis spans parsing, anomaly detection and
+diagnosis \citep{he2021survey}; DBSCAN groups dense points and marks outliers as
+noise \citep{ester1996density}, while Isolation Forest scores observations
+isolated quickly by random partitions \citep{liu2008isolation}. Both indicate
+unusualness only, so Forensiq presents them as leads. RAG retrieves material
+before generation \citep{lewis2020retrieval,gao2023retrieval}; language models
+assist investigators within limits \citep{wickramasekara2025exploring}, so
+Forensiq uses read-only tools, verifies citations and permits abstention.
+
+\textbf{Existing systems.} MapleTrace documents an end-to-end public workflow in
+an MIT-licensed repository (Table~\ref{tab:comparison}) \citep{mapletrace2026};
+I-IDFIF proposes six layers, eighteen
+modules and MECIR, scoring links with provenance and interval timestamps, but
+reports no results \citep{gorwade2026iidfif}; DF-graph targets communication
+graphs \citep{lee2025dfgraph}.
+
+\begin{table}[H]
+  \caption{Positioning of related systems. `Documented' means described in the
+  cited source; it does not imply independent validation.}
+  \label{tab:comparison}
+  \begingroup\scriptsize\linespread{1.0}\selectfont
+  \setlength{\tabcolsep}{2.5pt}
+  \centering
+  \begin{tabular}{|p{1.7cm}|p{4.9cm}|p{7.1cm}|}
+    \hline
+    \textbf{System} & \textbf{Documented scope} &
+    \textbf{Implementation and validation status} \\
+    \hline
+    MapleTrace \citep{mapletrace2026} &
+    Intake, parsing, merges, graph, timeline, ML leads, rules, gaps, cited AI,
+    audit &
+    MIT repository, one demo case and tests; not peer-reviewed; no ground-truth
+    metrics reported \\
+    DF-graph \citep{lee2025dfgraph} &
+    Explainable communication-graph analysis &
+    Peer-reviewed prototype; communication data only \\
+    I-IDFIF \citep{gorwade2026iidfif} &
+    Provenance, interval timestamps, MECIR, cited assistant, protocol &
+    Design only; no results; preprint; peer review unverified \\
+    Forensiq (proposed) &
+    Integrated scope above plus case and report workflow &
+    Implementation planned (Chapter~3); synthetic evaluation planned
+    (Chapter~4) \\
+    \hline
+  \end{tabular}
+  \endgroup
+\end{table}
+
+Table~\ref{tab:comparison} shows the gap: MapleTrace already documents every
+planned functional area, but no peer-reviewed ground-truth evaluation is
+reported; DF-graph covers communication data only and I-IDFIF reports no results.
+Forensiq claims no new capability, only an independent implementation and
+systematic synthetic evaluation (Chapter~4).
+
+\section{Related Theory}
+\textbf{Integrity and parsing.} SHA-256 maps input to a 256-bit digest; small
+changes alter it and collisions are infeasible. Forensiq hashes uploads to
+detect later change, not to prove origin. File type is identified from content,
+not extension; parsers emit locators, and malformed files are logged.
+
+\textbf{Extraction and resolution.} NER labels spans as person, organisation or
+location, including drone flight logs
+\citep{li2022survey,silalahi2023transformer}. For records $A$ and $B$,
+\begin{equation}
+  S(A,B) = w_1 s_{\text{name}} + w_2 s_{\text{identifier}} +
+           w_3 s_{\text{attributes}} + w_4 s_{\text{context}},
+  \label{eq:similarity}
+\end{equation}
+where exact identifiers score one, fuzzy measures handle variation, weights are
+non-negative and scores indicate plausibility, never proof. Precision, recall
+and F1 are defined in Chapter~4.
+
+\textbf{Graphs, time, embeddings and provenance.} A graph $G=(V,E)$ carries
+labels, times, confidence and source references, and NetworkX analyses it in
+memory \citep{hagberg2008exploring}. Timestamps are normalized to UTC while
+original values, assumed zones and uncertainty remain; approximate windows are not strictly ordered. DBSCAN
+\citep{ester1996density} and Isolation Forest \citep{liu2008isolation} produce
+leads only; rules state explicit conditions. Sentence embeddings place similar meaning close together
+\citep{reimers2019sentence}; RAG grounds generation in retrieved records \citep{lewis2020retrieval}, reducing but not eliminating
+unsupported statements \citep{gao2023retrieval}, so Forensiq verifies citations.
+Provenance links each derived item to its file, hash, locator and stage,
+supporting review without guaranteeing against tampering.
+
+\textbf{Research gap.} These works provide mature components, but no
+peer-reviewed, ground-truth evaluation of an independently implemented
+integrated system was located.

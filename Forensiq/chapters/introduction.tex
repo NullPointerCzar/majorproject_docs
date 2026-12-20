@@ -1,0 +1,77 @@
+\chapter{Introduction}
+\pagenumbering{arabic}
+
+\section{Background}
+Digital activity leaves evidence in many forms: documents, messages, logs,
+location exports, images and statements, each with its own format and notion
+of time \citep{kent2006guide,casey2011digital}. Investigation follows documented
+phases from preservation to reporting \citep{kent2006guide,kohn2013integrated};
+integrity relies on cryptographic hashes at intake
+\citep{shah2017protecting}, and every finding must trace to its source record.
+The same person may appear as a name, email address, username and numeric
+identifier, timestamps differ in format, zone and reliability, and sources may
+describe one event differently, forcing manual cross-checking.
+
+Relevant techniques exist individually: entity resolution decides whether
+mentions denote the same entity \citep{binette2022almost,christen2012data};
+graphs expose links as an explorable structure; and timeline reconstruction
+places events on a common axis
+\citep{hargreaves2012automated,breitinger2025sok}. Language models ease
+interaction but can assert unsupported claims, so recent work constrains them
+to retrieved material and controlled tools
+\citep{lewis2020retrieval,wickramasekara2025exploring}. Forensiq integrates
+evidence handling, extraction, correlation, graph and timeline exploration,
+analysis and grounded AI assistance with provenance and audit.
+
+\section{Problem Statements}
+The project addresses:
+\begin{enumerate}[noitemsep]
+  \item \textbf{Dispersed evidence} across heterogeneous formats and tools.
+  \item \textbf{Manual correlation} of names, identifiers, timestamps and
+  locations.
+  \item \textbf{Inconsistent identifiers}, where one entity appears differently
+  and different entities share attributes.
+  \item \textbf{No common representation} for querying and linking records.
+  \item \textbf{Implicit relationships}: co-occurrence is not proof.
+  \item \textbf{Uncertain time} from differing formats, zones, clocks and
+  approximate statements.
+  \item \textbf{Hidden inconsistencies}: contradictions, unusual patterns and
+  missing records at volume.
+  \item \textbf{Unreliable AI explanations} unchecked against cited evidence.
+  \item \textbf{Weak provenance} from derived information to its source.
+\end{enumerate}
+
+\section{Aim and Objectives}
+\textbf{Aim.} To design and develop an AI-assisted platform that processes,
+correlates and analyses multi-source digital evidence through extraction,
+entity resolution, relationship identification, graph exploration and
+evidence-grounded investigation.
+
+\textbf{Objectives.} The specific objectives are:
+\begin{enumerate}[noitemsep]
+  \item To design and develop a web-based platform for processing and
+  correlating multi-source digital evidence.
+  \item To implement evidence ingestion, preservation, extraction and
+  normalization for supported formats.
+  \item To develop entity and event extraction, entity resolution and
+  relationship identification across sources.
+  \item To implement an interactive evidence graph, timeline reconstruction and
+  analysis for relationships, inconsistencies and evidence gaps.
+  \item To integrate an AI-assisted interface producing evidence-grounded
+  responses with source references and uncertainty indications.
+  \item To evaluate functionality, accuracy, reliability and performance using
+  controlled synthetic investigation scenarios.
+\end{enumerate}
+
+\section{Scope}
+Forensiq covers case management; archive-validated upload and registration of
+unchanged originals with SHA-256 hashes; identification, parsing, extraction
+and normalization; entity and event extraction, entity resolution with review,
+and evidence-supported relationships; an interactive evidence graph; timeline
+reconstruction and analysis including contradictions and evidence gaps;
+controlled AI-assisted investigation with verified citations; reporting; and
+audit and traceability.
+
+Excluded are device acquisition, security bypass, disk imaging, DNA analysis,
+statement authentication and legally binding conclusions; Forensiq does not
+determine guilt, and media analysis and format support are staged (Chapter~3).

@@ -1,0 +1,135 @@
+% Forensiq: An AI-Assisted Framework for Multi-Source Digital Evidence
+% Correlation and Investigation — Major Project Proposal
+%
+% Format follows the IOE / National College of Engineering (NCE) Major Project
+% Proposal LaTeX template (Subash Panday, DOECE, NCE, IOE, TU).
+% Build with XeLaTeX (fontspec requires it):
+%   xelatex main && bibtex main && xelatex main && xelatex main
+\documentclass[12pt]{report}
+\usepackage{xcolor}
+\usepackage[utf8]{inputenc}
+\usepackage{natbib}%referencing
+\usepackage{url}
+\usepackage[a4paper,left=1.5in,right=1.0in,top=1in,bottom=1in]{geometry}
+\usepackage{float}
+\linespread{1.5}
+\usepackage{graphicx}%figures
+\usepackage{rotating}%landscape
+\usepackage{amsmath}%math
+\usepackage{titlesec} %formatting chapters
+\usepackage{fontspec}
+\setmainfont{Times New Roman}
+\usepackage{array}
+\usepackage{longtable}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric,shapes.misc,fit,backgrounds,calc}
+% Black-and-white only: no colour packages are used for any diagram or table.
+
+%\titlespacing*{<command>}{<left>}{<before-sep>}{<after-sep>}
+\titlespacing*{\chapter}{-15pt}{0pt}{15pt}
+\titlespacing*{\section}{0pt}{0pt}{5pt}
+\titlespacing*{\subsection}{0pt}{5pt}{5pt}
+\titleformat{\chapter}[hang]
+  {\normalfont\Large\bfseries\MakeUppercase} % Reduced size + bold + ALL CAPS
+  {\chaptertitlename\ \thechapter.}{1em}{}
+\renewcommand{\chaptername}{}
+\graphicspath{{Images/}}%image folder name
+\emergencystretch=2em % reduce overfull lines in justified text
+
+\begin{document}
+\input{titlepage}
+\pagenumbering{roman}
+\setcounter{page}{2}
+
+\chapter*{Acknowledgments}
+\addcontentsline{toc}{chapter}{\numberline{}Acknowledgements}
+We would like to express our sincere gratitude to our project supervisor and to
+the faculty members of the Department of Electronics and Computer Engineering,
+National College of Engineering, for their guidance during the preparation of
+this proposal. We also thank our classmates and family members for their
+encouragement and support throughout the planning of this project.
+
+\chapter*{Abstract}
+\addcontentsline{toc}{chapter}{\numberline{}Abstract}
+Digital investigations frequently involve evidence spread across documents,
+emails, server and access logs, location exports, calendar and contact records
+and image metadata. These sources describe overlapping people, devices,
+accounts, locations and events, but they use different formats and
+inconsistent identifiers, and their timestamps may be incomplete or uncertain.
+Manually inspecting such material, deciding which records refer to the same
+entity and reconstructing a consistent sequence of events is slow and
+error-prone. This proposal presents Forensiq, a web-based, AI-assisted
+platform for processing, correlating and exploring multi-source digital
+evidence. Forensiq is planned as a modular monolithic application, with a React
+and TypeScript interface, a Python FastAPI backend and background workers for
+long-running parsing and analysis. The platform is organised around six
+functional areas: case management; evidence ingestion, preservation and
+hashing; format-aware parsing and normalization; entity and event extraction
+with entity resolution and relationship identification; an evidence graph,
+timeline reconstruction and rule-based and machine-learning analysis; and an
+investigation assistant that retrieves evidence through controlled tools and
+returns responses with source references. Development and evaluation will use
+exclusively synthetic investigation scenarios produced by a separate evidence
+generator that keeps ground-truth information isolated from the operational
+pipeline. Evaluation will assess functional correctness, entity and
+relationship extraction, citation validity, unsupported claim rate and
+processing time. The expected outcome is an integrated, traceable prototype
+that helps an investigator organise heterogeneous evidence, and a clear
+statement of the platform's technical and practical limitations.
+
+\tableofcontents
+\listoffigures
+\addcontentsline{toc}{chapter}{\numberline{}List of Figures}
+\listoftables
+\addcontentsline{toc}{chapter}{\numberline{}List of Tables}
+
+\chapter*{List of Abbreviations}
+\addcontentsline{toc}{chapter}{\numberline{}List of Abbreviations}
+\begin{tabular}{p{0.18\textwidth} p{0.70\textwidth}}
+\textbf{AI}      & Artificial Intelligence \\
+\textbf{API}     & Application Programming Interface \\
+\textbf{CDR}     & Call Detail Record \\
+\textbf{CFTT}    & Computer Forensics Tool Testing \\
+\textbf{DFD}     & Data Flow Diagram \\
+\textbf{DBSCAN}  & Density-Based Spatial Clustering of Applications with Noise \\
+\textbf{DOCX}    & Office Open XML Document \\
+\textbf{EML}     & Electronic Mail Message File \\
+\textbf{EXIF}    & Exchangeable Image File Format \\
+\textbf{GPX}     & GPS Exchange Format \\
+\textbf{ICS}     & iCalendar File Format \\
+\textbf{JSON}    & JavaScript Object Notation \\
+\textbf{KML}     & Keyhole Markup Language \\
+\textbf{LLM}     & Large Language Model \\
+\textbf{ML}      & Machine Learning \\
+\textbf{NER}     & Named Entity Recognition \\
+\textbf{NIST}    & National Institute of Standards and Technology \\
+\textbf{OCR}     & Optical Character Recognition \\
+\textbf{PDF}     & Portable Document Format \\
+\textbf{RAG}     & Retrieval-Augmented Generation \\
+\textbf{REST}    & Representational State Transfer \\
+\textbf{SHA-256} & Secure Hash Algorithm, 256-bit digest \\
+\textbf{SRS}     & Software Requirements Specification \\
+\textbf{TF-IDF}  & Term Frequency--Inverse Document Frequency \\
+\textbf{UTC}     & Coordinated Universal Time \\
+\textbf{XML}     & Extensible Markup Language \\
+\end{tabular}
+
+% ---------------- Main matter ----------------
+\input{chapters/introduction}
+\input{chapters/literature_review}
+\input{chapters/proposed_methodology}
+\input{chapters/proposed_experimental_setup}
+\input{chapters/time_schedule}
+\input{chapters/expected_output}
+
+\clearpage
+\addcontentsline{toc}{section}{References}
+\renewcommand{\bibname}{References}
+\begingroup
+\linespread{1.0}\selectfont
+\bibliographystyle{unsrt}
+\bibliography{ref}
+\endgroup
+\end{document}

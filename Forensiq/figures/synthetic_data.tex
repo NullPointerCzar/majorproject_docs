@@ -1,0 +1,56 @@
+% Figure: Synthetic data collection and evaluation workflow (editable TikZ, black and white)
+\begin{figure}[H]
+  \centering
+  \resizebox{0.78\textwidth}{!}{%
+  \begin{tikzpicture}[
+      font=\scriptsize,
+      >=Stealth,
+      box/.style={draw, thick, rounded corners=2pt, align=center, text width=4.4cm,
+                  minimum height=0.85cm, inner sep=3pt},
+      gbox/.style={draw, thick, dashed, rounded corners=2pt, align=center, text width=4.4cm,
+                   minimum height=0.85cm, inner sep=3pt},
+      arr/.style={-{Latex[length=2mm]}, thick},
+      darr/.style={-{Latex[length=2mm]}, thick, dashed},
+      lbl/.style={font=\tiny, align=center, inner sep=1.5pt}
+    ]
+
+    % Left column: operational path
+    \node[box] (S1) at (-3.4,0)     {\textbf{Scenario definition}\\ entities, events, timestamps, variations};
+    \node[box] (S2) at (-3.4,-1.9)  {\textbf{Synthetic scenario generation}\\ fictional entities and events};
+    \node[box] (S3) at (-3.4,-3.8)  {\textbf{Evidence file generation}\\ CSV, JSON, logs, EML, PDF, DOCX, etc.};
+    \node[box] (S4) at (-3.4,-5.8)  {\textbf{Evidence upload into Forensiq}\\ normal investigator-facing intake};
+    \node[box] (S5) at (-3.4,-7.7)  {\textbf{Normal processing pipeline}\\ ingest, parse, normalize, resolve, analyse};
+    \node[box] (S6) at (-3.4,-9.7)  {\textbf{System outputs}\\ entities, relationships, findings, AI responses};
+
+    % Operational boundary around upload and processing
+    \node[draw, thick, rounded corners=4pt, fit=(S4)(S5), inner sep=0.22cm,
+          label={[font=\tiny, anchor=north east]north west:Forensiq operational pipeline}] (PIPE) {};
+
+    % Right column: ground truth
+    \node[gbox] (G1) at (3.4,-1.9)  {\textbf{Ground-truth store}\\ true identities, events, relationships};
+    \node[gbox] (G2) at (3.4,-9.7)  {\textbf{Ground-truth reference}\\ expected findings and mappings};
+
+    % Evaluation node
+    \node[box, fill=black!8] (EV) at (0,-11.7) {\textbf{Comparison and evaluation}\\ precision, recall, F1, citation validity, timing};
+
+    % Operational chain
+    \draw[arr] (S1) -- (S2);
+    \draw[arr] (S2) -- (S3);
+    \draw[arr] (S3) -- (S4);
+    \draw[arr] (S4) -- (S5);
+    \draw[arr] (S5) -- (S6);
+
+    % Ground-truth branch (generated separately, never enters Forensiq)
+    \draw[darr] (S2.east) -- node[lbl, above]{separate export} (G1.west);
+    \draw[darr] (G1) -- (G2);
+    \draw[arr] (S6.south) -- ++(0,-0.4) -| (EV.north);
+    \draw[arr] (G2.south) -- ++(0,-0.4) -| (EV.north);
+
+    \node[font=\tiny, align=center] at (3.4,-5.8) {Ground truth is kept outside\\ the operational pipeline\\ and used for evaluation only};
+  \end{tikzpicture}
+  }
+  \caption{Synthetic data collection and evaluation workflow. Evidence files and
+  ground-truth data are produced from the same scenario definition by separate paths;
+  ground truth never enters the Forensiq pipeline and is used only for comparison.}
+  \label{fig:datacollection}
+\end{figure}

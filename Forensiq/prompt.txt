@@ -1,0 +1,1988 @@
+# MASTER PROMPT: COMPLETE FORENSIQ MAJOR PROJECT PROPOSAL IN LATEX
+
+Act as an experienced academic project supervisor, digital forensics researcher, software architect, AI/ML engineer, technical writer, and LaTeX specialist.
+
+Your task is to produce a **complete, detailed, academically credible, plagiarism-free Major Project Proposal for Forensiq**, following the exact university proposal format supplied in the uploaded ZIP file.
+
+This is not a request for a short concept note. I want a complete proposal that explains what we intend to build, why it is needed, how it will work, what technologies and theoretical foundations support it, how data will be generated and collected, how the system will be evaluated, and what outcomes are expected.
+
+You must be careful, technically accurate, academically responsible, and realistic about what a four-member undergraduate team can implement.
+
+---
+
+# PART 1 — PROJECT IDENTITY AND FINAL DIRECTION
+
+## 1.1 Project title
+
+**Forensiq: An AI-Assisted Framework for Multi-Source Digital Evidence Correlation and Investigation**
+
+Project name: Forensiq.
+
+Do not suggest alternative names.
+
+## 1.2 What we are building
+
+Forensiq is a web-based, AI-assisted digital investigation platform designed to help investigators process, organize, correlate, explore and analyze heterogeneous digital evidence.
+
+A digital investigation may involve information distributed across documents, emails, communication records, server logs, access logs, device inventories, location records, images, media files and witness statements.
+
+These sources may describe overlapping people, devices, accounts, locations and events. However, they often contain inconsistent identifiers, incomplete information, different formats and conflicting timestamps.
+
+Investigators must manually inspect these sources, identify connections, reconstruct events and understand possible inconsistencies.
+
+Forensiq aims to provide an integrated workflow for this process.
+
+The system should:
+
+1. Allow investigators to create and manage investigation cases.
+2. Accept evidence files and archives.
+3. Preserve original evidence and maintain integrity information.
+4. Identify file formats and route them to appropriate parsers.
+5. Extract and normalize relevant information.
+6. Extract entities and events.
+7. Identify possible matches between entities across different sources.
+8. Identify evidence-supported relationships.
+9. Construct an interactive evidence graph.
+10. Reconstruct an investigation timeline.
+11. Perform rule-based and selected machine-learning analysis.
+12. Identify potential anomalies, contradictions and evidence gaps.
+13. Provide AI-assisted investigation through controlled evidence-retrieval tools.
+14. Generate evidence-grounded responses and reports.
+15. Maintain audit records and traceability.
+
+The platform should help investigators understand evidence. It must not independently determine guilt, declare allegations proven or make legally binding conclusions.
+
+## 1.3 IMPORTANT: Final academic positioning
+
+We have changed the project's academic direction.
+
+**Forensiq is now a product-oriented software engineering and applied AI project.**
+
+Do not frame it as a separate empirical research study.
+
+Do not include a separate research question, research hypotheses, or a research contribution based on entity-resolution error propagation.
+
+Do not carry forward the previous research objectives or experimental design from older project notes.
+
+We are not trying to invent a new entity-resolution algorithm or publish a novel ML model.
+
+Our primary contribution is the design and development of an integrated digital investigation platform, followed by systematic technical evaluation.
+
+The proposal should contain:
+- Problem identification.
+- Project aim and objectives.
+- Literature review and related work.
+- Theoretical foundations.
+- System design and architecture.
+- Data collection and synthetic dataset generation.
+- System development methodology.
+- Proposed experimental setup.
+- Functional, accuracy, reliability and performance evaluation.
+- Expected outcomes and conclusion.
+
+There is no separate research question or hypothesis section.
+
+## 1.4 Data strategy: SYNTHETIC DATA ONLY
+
+This is a final decision.
+
+We will use exclusively synthetic investigation evidence for development, testing, demonstration and evaluation.
+
+Do not propose public forensic datasets as project input data or as a required data collection dependency.
+
+We do not intend to collect evidence from real individuals, real investigations, seized devices, social media accounts, private email accounts or external organizations.
+
+Instead, we will develop a synthetic evidence generator that creates fictional investigation scenarios and exports evidence into realistic file formats.
+
+The generated evidence will be uploaded into Forensiq through the normal investigator-facing workflow.
+
+The generator will also maintain separate ground-truth information for evaluation.
+
+This distinction is important:
+
+- Synthetic evidence is the input to Forensiq.
+- Ground-truth information is the reference used to assess the correctness of Forensiq's outputs.
+- Ground truth must not be accessible to the operational processing and investigation pipeline.
+
+Do not confuse synthetic evidence generation with a system that already knows the answers to its investigation.
+
+---
+
+# PART 2 — TEAM AND PROJECT CONSTRAINTS
+
+The proposal must reflect realistic undergraduate engineering constraints.
+
+- Four team members.
+- Approximately 8–9 months available for the project.
+- Team members have basic-to-moderate programming experience.
+- Team members may work remotely from different locations.
+- No dependable paid hosting budget.
+- No paid API dependency.
+- Prefer open-source technologies.
+- Prefer local-first development.
+- Avoid unnecessarily complicated infrastructure.
+- Avoid microservices unless a clear technical requirement justifies them.
+- Prioritize completing an integrated working platform over adding many unfinished advanced features.
+
+The proposed system should be ambitious but implementable.
+
+Clearly distinguish:
+1. Core features.
+2. Extended features.
+3. Optional or future features.
+
+Do not present every possible digital forensic capability as a guaranteed deliverable.
+
+---
+
+# PART 3 — FIRST INSPECT THE UNIVERSITY TEMPLATE
+
+Before writing any proposal content, inspect the entire uploaded ZIP file.
+
+Identify:
+- The original LaTeX or document template.
+- Existing chapter and section structure.
+- Page dimensions.
+- Margins.
+- Fonts.
+- Font sizes.
+- Line spacing.
+- Heading styles.
+- Title-page layout.
+- Page numbering.
+- Table of contents format.
+- List of figures and tables.
+- Bibliography style.
+- Any department-specific formatting requirements.
+- Any supplied logo or images.
+
+The university template is authoritative.
+
+**Do not replace the template with a generic thesis or IEEE paper template.**
+
+Do not invent a different structure merely because another academic format is more familiar.
+
+Preserve the university's formatting as closely as possible.
+
+The previous project document used an NCE/IOE-style report format. Verify the actual uploaded template rather than assuming that an older generated document is an exact copy.
+
+Use:
+- A4 paper.
+- Black-and-white formatting.
+- Simple academic typography.
+- Clear section hierarchy.
+- Readable tables.
+- Monochrome diagrams.
+- No decorative colour palettes.
+- No unnecessary visual elements.
+
+Use LaTeX and editable TikZ diagrams.
+
+Do not use screenshots of diagrams.
+
+Do not make diagrams with external image-generation tools.
+
+---
+
+# PART 4 — REQUIRED PROPOSAL CONTENT
+
+Follow the exact chapter order of the university template.
+
+The current Forensiq proposal structure should cover the following content within the appropriate template chapters and sections.
+
+## FRONT MATTER
+
+Include the components required by the template, such as:
+
+1. Title page.
+2. Acknowledgments.
+3. Table of contents.
+4. List of figures.
+5. List of tables.
+6. List of abbreviations.
+
+For the title page, use:
+
+TRIBHUVAN UNIVERSITY  
+INSTITUTE OF ENGINEERING  
+NATIONAL COLLEGE OF ENGINEERING
+
+A Major Project Proposal
+
+On
+
+Forensiq: An AI-Assisted Framework for Multi-Source Digital Evidence Correlation and Investigation
+
+Submitted By:
+- Student 1 — Registration Number
+- Student 2 — Registration Number
+- Student 3 — Registration Number
+- Student 4 — Registration Number
+
+Submitted To:
+Department of Electronics and Computer Engineering
+
+Lalitpur, Nepal.
+
+Leave student names, registration numbers and supervisor information as clearly marked editable placeholders.
+
+Do not invent personal information.
+
+## ABSTRACT
+
+Write a concise but meaningful academic abstract.
+
+It should explain:
+- The problem of heterogeneous digital evidence.
+- The difficulties of manually correlating information across different sources.
+- The proposed Forensiq platform.
+- Its principal modules.
+- The use of synthetic investigation scenarios.
+- The technologies and general methodology.
+- How the platform will be evaluated.
+- The expected outcome.
+
+Do not claim that the system is already implemented.
+
+Do not report fabricated results or accuracy percentages.
+
+---
+
+# CHAPTER 1 — INTRODUCTION
+
+Follow the university template's chapter structure.
+
+### 1.1 Background
+
+Explain:
+
+- Growth of digital information and digital investigations.
+- Heterogeneous evidence sources.
+- Why information is distributed across multiple formats.
+- Challenges of manually inspecting and correlating evidence.
+- Entity resolution and its importance.
+- Relationship identification.
+- Evidence graphs.
+- Timeline reconstruction.
+- The role and limitations of AI in investigative workflows.
+- The need for evidence provenance and traceability.
+
+Establish the context gradually.
+
+Do not begin with exaggerated statements such as "digital forensics is revolutionizing the world."
+
+Use appropriate academic sources.
+
+### 1.2 Problem Statements
+
+Identify concrete problems:
+
+1. Evidence is distributed across heterogeneous formats and sources.
+2. Manual examination and correlation are time-consuming.
+3. Inconsistent identifiers make entity identification difficult.
+4. Extracted information is difficult to correlate without a unified representation.
+5. Relationships between entities and events are not always explicit.
+6. Reconstructing timelines across sources is challenging because timestamps may differ or be uncertain.
+7. Potential contradictions, anomalies and missing evidence can be difficult to identify.
+8. AI-generated investigative explanations can be unreliable without evidence grounding and source verification.
+9. There is a need for a unified system that preserves evidence provenance and supports investigator review.
+
+Write problem statements as actual problems, not a list of proposed features.
+
+### 1.3 Aim and Objectives
+
+Use this final aim:
+
+"To design and develop an AI-assisted digital investigation platform that processes, correlates and analyzes multi-source digital evidence through evidence extraction, entity resolution, relationship identification, graph-based exploration and evidence-grounded investigation."
+
+Use these objectives:
+
+1. To design and develop a web-based digital investigation platform for processing and correlating multi-source digital evidence.
+2. To implement evidence ingestion, preservation, extraction and normalization mechanisms for supported digital evidence formats.
+3. To develop entity and event extraction, entity resolution and relationship identification mechanisms for correlating information across evidence sources.
+4. To implement an interactive evidence graph, timeline reconstruction and analytical mechanisms for identifying relationships, inconsistencies and potential evidence gaps.
+5. To integrate an AI-assisted investigation interface that generates evidence-grounded responses with source references and uncertainty indications.
+6. To evaluate the functionality, accuracy, reliability and performance of the proposed platform using controlled synthetic investigation scenarios.
+
+Do not add research-specific objectives.
+
+### 1.4 Scope
+
+Explain what is included and excluded.
+
+Core scope:
+- Case management.
+- Evidence upload and registration.
+- Evidence preservation and hashing.
+- File identification and parsing.
+- Structured information extraction.
+- Evidence normalization.
+- Entity and event extraction.
+- Entity resolution.
+- Relationship identification.
+- Evidence graph.
+- Timeline reconstruction.
+- Rule-based and selected ML analysis.
+- Contradiction and evidence-gap identification.
+- AI-assisted investigation.
+- Evidence-grounded reporting.
+- Audit and traceability.
+
+Explicitly state limitations:
+
+Forensiq will not:
+- Acquire data directly from seized devices.
+- Bypass device security.
+- Perform physical forensic disk imaging.
+- Independently authenticate witness statements.
+- Perform DNA sequence analysis.
+- Make legally binding conclusions.
+- Determine guilt or responsibility.
+- Claim to replace professional forensic investigators.
+
+Explain that advanced media analysis may be an extended feature rather than a guaranteed core capability.
+
+---
+
+# CHAPTER 2 — LITERATURE REVIEW
+
+This chapter must be a genuine academic literature review, not a collection of generic descriptions.
+
+It should establish the theoretical and technological foundations of Forensiq and examine related systems and prior work.
+
+## 2.1 Related Work
+
+Organize the literature review into meaningful subsections.
+
+Suggested subsections:
+
+### 2.1.1 Digital Forensics and Evidence Management
+
+Review:
+- Digital evidence handling.
+- Evidence integrity.
+- Digital forensic investigation workflows.
+- Evidence provenance.
+- Forensic tool evaluation.
+- Chain of custody and auditability.
+
+Investigate relevant standards and authoritative guidance, including NIST publications where appropriate.
+
+### 2.1.2 Multi-Source Digital Evidence Correlation
+
+Review work concerning:
+- Correlation of evidence from heterogeneous sources.
+- Cross-source analysis.
+- Digital investigation platforms.
+- Evidence integration.
+- Event and relationship correlation.
+
+### 2.1.3 Entity Resolution and Entity Extraction
+
+Review:
+- Named entity recognition.
+- Record linkage.
+- Entity resolution.
+- Exact matching.
+- Fuzzy matching.
+- Attribute-based matching.
+- Probabilistic matching.
+- Uncertainty in identity resolution.
+
+Explain how entity resolution differs from entity extraction.
+
+### 2.1.4 Graph-Based Investigation and Relationship Analysis
+
+Review:
+- Knowledge graphs.
+- Evidence graphs.
+- Graph representation.
+- Relationship extraction.
+- Graph traversal.
+- Graph-based investigation.
+- Graph visualization.
+
+Explain the distinction between co-occurrence and an evidence-supported relationship.
+
+### 2.1.5 Timeline Reconstruction and Temporal Analysis
+
+Review:
+- Event extraction.
+- Timestamp normalization.
+- Time-zone handling.
+- Temporal ordering.
+- Uncertain timestamps.
+- Event correlation.
+
+### 2.1.6 Anomaly Detection and Machine Learning in Digital Investigation
+
+Review relevant approaches:
+- Rule-based analysis.
+- Density-based clustering.
+- DBSCAN.
+- Isolation Forest.
+- Supervised classification where relevant.
+- Unsupervised anomaly detection.
+
+Explain the actual role and limitations of these methods.
+
+### 2.1.7 AI-Assisted Investigation and Evidence-Grounded Retrieval
+
+Review:
+- Retrieval-augmented generation.
+- Tool-using language models.
+- Evidence-grounded question answering.
+- Citation verification.
+- Limitations of LLM-based reasoning.
+- Human oversight in high-consequence investigative workflows.
+
+Do not imply that an LLM independently establishes facts.
+
+### 2.1.8 Existing Systems and Comparative Analysis
+
+Investigate relevant existing platforms, research prototypes and tools.
+
+MapleTrace is an architectural and functional reference for the project:
+
+https://github.com/meizuflux/hackprinceton-f26
+
+Study its documented workflow and features to understand existing approaches to:
+- Evidence ingestion.
+- Parsing.
+- Entity extraction.
+- Graph construction.
+- Timeline analysis.
+- Anomaly detection.
+- AI-assisted investigation.
+- Reporting.
+
+IMPORTANT:
+- MapleTrace is a reference, not a source of code to copy.
+- Its repository reportedly does not declare an open-source licence.
+- Do not assume that its implementation can be reused or redistributed.
+- Do not call Forensiq a fork of MapleTrace.
+- Independently describe the proposed architecture.
+
+Compare Forensiq with relevant existing systems using a properly sourced comparison table.
+
+Possible comparison dimensions:
+- Evidence intake.
+- Multi-format parsing.
+- Entity extraction.
+- Entity resolution.
+- Graph visualization.
+- Timeline analysis.
+- Analytical capabilities.
+- AI assistance.
+- Evidence provenance.
+- Reporting.
+
+Do not invent feature support for any system.
+
+Only mark a feature as supported when the documentation or publication establishes it.
+
+## 2.2 Related Theory / Theoretical Foundations
+
+Explain the theory behind the techniques that the system will use.
+
+Cover:
+
+1. Digital evidence integrity and cryptographic hashing.
+2. File identification and format-specific parsing.
+3. Information extraction and named entity recognition.
+4. Entity resolution and record linkage.
+5. String similarity and fuzzy matching.
+6. Attribute-based similarity and confidence scoring.
+7. Graph theory and relationship representation.
+8. Temporal reasoning and event ordering.
+9. Rule-based reasoning.
+10. Clustering and density-based analysis.
+11. Isolation-based anomaly detection.
+12. Semantic embeddings and vector similarity.
+13. Retrieval-augmented generation.
+14. Evidence provenance and traceability.
+
+For each relevant theory:
+
+- Define the concept.
+- Explain its mathematical or algorithmic foundation where appropriate.
+- Explain why it is useful.
+- Explain how it will be used in Forensiq.
+- Explain its limitations.
+
+Include equations only where they improve understanding.
+
+Possible mathematical foundations include:
+
+**Precision, recall and F1-score**
+
+\[
+Precision = \frac{TP}{TP+FP}
+\]
+
+\[
+Recall = \frac{TP}{TP+FN}
+\]
+
+\[
+F1 = 2\frac{Precision \times Recall}{Precision+Recall}
+\]
+
+**Cosine similarity**
+
+\[
+\operatorname{cosine}(A,B)=
+\frac{A\cdot B}{\|A\|\|B\|}
+\]
+
+**Entity similarity score**
+
+\[
+S = w_1s_{\text{name}}+
+w_2s_{\text{identifier}}+
+w_3s_{\text{attributes}}+
+w_4s_{\text{context}}
+\]
+
+Explain that weights and thresholds must be selected and validated. Similarity scores do not prove identity.
+
+For DBSCAN, explain density-based clustering, epsilon and minimum samples.
+
+For Isolation Forest, explain isolation trees and anomaly scoring.
+
+For graph theory, explain nodes, edges, directed/undirected relationships, graph traversal and evidence-supported edge representation.
+
+Avoid presenting equations without explaining their meaning.
+
+## 2.3 Summary of Literature Review
+
+Conclude the chapter by explaining:
+- What existing literature establishes.
+- Which approaches are relevant to Forensiq.
+- What limitations remain in existing approaches.
+- Why an integrated, traceable investigation platform is useful.
+- How the proposed system combines these capabilities.
+
+Do not claim that no similar system exists.
+
+Do not claim novelty without evidence.
+
+The project contribution is the engineering and integration of the proposed system, not a claim to invent digital forensics, entity resolution, graph analysis or RAG.
+
+---
+
+# PART 5 — LITERATURE VERIFICATION AND ACADEMIC INTEGRITY
+
+This is one of the most important requirements.
+
+Before writing the literature review, conduct a thorough literature search and verify the sources.
+
+Use:
+- Google Scholar.
+- Crossref.
+- Semantic Scholar.
+- Publisher websites.
+- IEEE Xplore.
+- ACM Digital Library.
+- SpringerLink.
+- ScienceDirect.
+- arXiv where appropriate.
+- Official NIST publications.
+- Relevant digital forensics research venues.
+
+Prioritize peer-reviewed journal and conference publications, authoritative standards and original research.
+
+Potential starting references include:
+
+1. Binette and Steorts (2022), "(Almost) all of entity resolution," Science Advances.
+   DOI: https://doi.org/10.1126/sciadv.abi8021
+
+2. Abuhmida, Llewellyn and Nor (2023), "Improving Digital Forensic Investigations through Automated User Entity Correlation."
+   DOI: https://doi.org/10.22214/ijraset.2023.51446
+
+3. Horsman (2024), "A template for creating and sharing ground truth data in digital forensics."
+   DOI: https://doi.org/10.1111/1556-4029.15524
+
+4. Lyle and Horsman (2021), work concerning dataset construction and evaluation in digital forensics.
+   DOI: https://doi.org/10.1016/j.fsidi.2021.301264
+
+5. Kaplan, Betancourt and Steorts (2022), "A Practical Approach to Proper Inference with Linked Data."
+   DOI: https://doi.org/10.1080/00031305.2022.2041482
+
+6. NIST Computer Forensic Reference Data Sets.
+   https://cfreds.nist.gov/
+
+7. Digital Corpora documentation may be consulted for understanding forensic dataset design, but do not make it a required data source because our project uses synthetic data only.
+   https://digitalcorpora.org/
+
+These are starting leads, not a pre-approved bibliography.
+
+Verify all details and relevance before including them.
+
+For EVERY reference:
+- Verify exact title.
+- Verify author names and order.
+- Verify publication year.
+- Verify journal or conference.
+- Verify volume, issue and page numbers where available.
+- Verify DOI or official URL.
+- Verify publication status.
+- Read the actual paper, abstract or authoritative publication page.
+- Confirm that the cited source supports the statement attached to it.
+
+Do not invent authors, titles, DOIs, publication venues, statistics, methods or findings.
+
+Do not cite a paper based only on its title or a search-result snippet.
+
+If the full paper is unavailable, clearly state the level of verification and avoid making detailed claims about its methods or results.
+
+Separate:
+- What the authors actually claim.
+- What their experiments demonstrate.
+- What limitations the authors acknowledge.
+- Your own interpretation.
+
+Do not attribute your own critique to the original authors.
+
+## I-IDFIF manuscript
+
+We previously encountered a manuscript titled:
+
+"I-IDFIF: A Provenance-Aware and Explainable Framework for Multi-Source Digital Forensic Investigation."
+
+It appears to be a proposal-stage manuscript without reported experimental validation in the version we examined.
+
+If you include it:
+- Verify its latest publication status.
+- Describe it accurately.
+- Do not present its proposed architecture as a validated system.
+- Do not claim its proposed features have demonstrated effectiveness.
+- Compare it carefully with Forensiq.
+- Do not imply that Forensiq's entire architecture is novel simply because it resembles a proposed framework.
+
+If its bibliographic details cannot be independently verified, do not invent them.
+
+## Plagiarism and originality requirements
+
+The proposal must be written in original academic language.
+
+- Do not copy sentences from papers.
+- Do not copy abstracts.
+- Do not lightly rewrite source paragraphs by replacing a few words.
+- Do not copy another project's proposal.
+- Do not copy MapleTrace documentation.
+- Do not reproduce diagrams from existing papers.
+- Paraphrase after understanding the source.
+- Cite all borrowed ideas, methods, theories and factual claims.
+- Use quotation marks for any unavoidable short direct quotation and cite it.
+- Keep technical terminology accurate.
+- Write the project's own architecture and methodology in original wording.
+
+Do not attempt to bypass plagiarism detection or AI detectors.
+
+The goal is genuine academic originality, not artificial detector evasion.
+
+Do not claim a guaranteed plagiarism percentage or similarity score.
+
+Before finalizing, conduct a source-to-paragraph citation audit and an originality review.
+
+---
+
+# PART 6 — CHAPTER 3: PROPOSED METHODOLOGY
+
+This is the most important technical chapter.
+
+It should explain what we are going to build and how the complete system will work.
+
+Do not merely list technologies.
+
+Explain the purpose, operation, inputs, outputs and design reasoning of each major component.
+
+Organize this chapter according to the university template.
+
+## 3.1 Development Methodology
+
+Describe an incremental and modular software development approach.
+
+Explain:
+- Requirement analysis.
+- System design.
+- Module development.
+- Integration.
+- Testing.
+- Evaluation.
+- Documentation.
+
+A modular monolithic architecture with background workers is preferred.
+
+Explain why we are not beginning with microservices:
+- Smaller team.
+- Limited infrastructure.
+- Lower operational complexity.
+- Easier integration.
+- Clear internal module boundaries.
+
+## 3.2 Overall System Architecture
+
+Explain the complete architecture.
+
+Use the following conceptual layers:
+
+### Layer 1: Investigator Interface
+
+React, TypeScript and Vite.
+
+Responsibilities:
+- Case dashboard.
+- Case creation and management.
+- Evidence upload.
+- Evidence browser.
+- Graph explorer.
+- Timeline explorer.
+- Investigation assistant.
+- Findings and reports.
+- Audit history.
+
+React Flow may be used for interactive graph visualization.
+
+### Layer 2: Backend Application
+
+Python and FastAPI.
+
+Responsibilities:
+- REST API.
+- Authentication and case access control where implemented.
+- Request validation.
+- Case management.
+- Evidence registration.
+- Job orchestration.
+- Module coordination.
+- Result retrieval.
+
+### Layer 3: Processing and Intelligence Modules
+
+Divide into logical modules:
+
+A. Evidence Management:
+- Ingestion.
+- Validation.
+- Preservation.
+- Hashing.
+- File identification.
+- Parsing.
+- Normalization.
+
+B. Intelligence:
+- Entity extraction.
+- Event extraction.
+- Entity resolution.
+- Candidate matching.
+- Confidence scoring.
+- Relationship identification.
+
+C. Investigation Analysis:
+- Graph construction.
+- Timeline reconstruction.
+- Rule-based analysis.
+- Selected ML analysis.
+- Contradiction detection.
+- Evidence-gap identification.
+
+D. AI Investigation:
+- Question interpretation.
+- Controlled tool selection.
+- Evidence retrieval.
+- Context assembly.
+- Response generation.
+- Claim verification.
+
+E. Reporting and Audit:
+- Investigator review.
+- Report generation.
+- Audit history.
+- Analysis run records.
+- Source traceability.
+
+### Layer 4: Persistence
+
+Proposed technologies:
+
+- PostgreSQL for structured application and investigation data.
+- pgvector for semantic retrieval.
+- Local filesystem storage initially for original and derived evidence files, behind a storage abstraction.
+- NetworkX for in-memory graph construction and analysis.
+
+Do not assume a dedicated graph database is required.
+
+Explain why PostgreSQL is the persistent source of truth and why graph analysis can initially use NetworkX.
+
+### Layer 5: Background Processing
+
+Explain that evidence parsing, media processing and analysis may take longer than ordinary API requests.
+
+Use background jobs and workers.
+
+Explain:
+- Job creation.
+- Job status.
+- Processing stages.
+- Failure handling.
+- Retry where appropriate.
+- Independent processing of evidence files.
+
+Do not unnecessarily introduce distributed queues or microservices.
+
+## 3.3 Case Management
+
+Explain:
+- Creating investigation cases.
+- Case metadata.
+- Case-specific evidence.
+- Case status.
+- Analysis runs.
+- Investigator access.
+- Reopening previous investigations.
+
+Explain the relationship between cases and evidence files.
+
+## 3.4 Evidence Ingestion and Preservation
+
+Explain the full ingestion process:
+
+1. Investigator creates a case.
+2. Investigator uploads an archive or individual evidence files.
+3. Validate file and archive structure.
+4. Apply file-size and expansion limits.
+5. Handle unsafe paths and unsupported archive structures.
+6. Assign unique evidence identifiers.
+7. Preserve original files unchanged.
+8. Calculate SHA-256.
+9. Store file metadata and hash.
+10. Register the evidence with its case.
+11. Queue processing.
+
+Explain why evidence originals must be kept separate from extracted and normalized records.
+
+Explain that hashing can detect changes relative to a recorded digest but does not independently establish the authenticity of the evidence before ingestion.
+
+## 3.5 File Identification and Evidence Parsing
+
+Explain a parser-registry approach.
+
+The system should identify formats using file signatures and content where possible, rather than trusting extensions alone.
+
+Proposed initial formats:
+
+| Category | Formats |
+|---|---|
+| Documents | PDF, DOCX, TXT |
+| Structured data | CSV, JSON, XML |
+| Logs | Application, server and access logs |
+| Communications | EML, MBOX and supported message exports |
+| Location | GPX, KML and supported location exports |
+| Calendar and contacts | ICS and supported exports |
+| Images | JPEG, PNG and EXIF metadata |
+| Audio | Metadata and transcript-based extraction |
+| Video | Metadata and selected timestamped frame extraction |
+
+Treat the list as staged support.
+
+Explain:
+- File identification.
+- Parser selection.
+- Extraction.
+- Error handling.
+- Intermediate records.
+- Source locators.
+- Unsupported format handling.
+
+Do not promise that every format will be supported equally.
+
+## 3.6 Evidence Normalization
+
+Explain how different extracted formats are transformed into a common representation.
+
+Propose normalized record fields such as:
+
+- Record ID.
+- Case ID.
+- Evidence-file ID.
+- Record type.
+- Extracted content.
+- Structured attributes.
+- Original timestamp.
+- Normalized timestamp.
+- Time zone.
+- Source locator.
+- Extraction method.
+- Parser version.
+- Warnings.
+- Provenance information.
+
+Explain why original values must be retained alongside normalized values.
+
+## 3.7 Entity and Event Extraction
+
+Explain the difference:
+
+Entity extraction identifies people, devices, accounts, organizations, locations and objects.
+
+Event extraction identifies activities such as:
+- Communications.
+- Account access.
+- Device access.
+- Transactions.
+- Movement.
+- Meetings.
+- Statements.
+
+Discuss:
+- Regular expressions.
+- Structured parsing.
+- Pretrained NLP.
+- Named entity recognition.
+- Selected transformer-based tools where feasible.
+
+Explain that extraction does not establish identity.
+
+For example, extracting the same name from two files does not prove that both records refer to the same person.
+
+## 3.8 Entity Resolution
+
+Explain how the system determines whether different mentions refer to the same underlying entity.
+
+Discuss:
+
+1. Exact matching.
+2. Normalized identifier matching.
+3. Fuzzy string matching.
+4. Attribute-based matching.
+5. Contextual consistency.
+6. Candidate generation.
+7. Similarity scoring.
+8. Confidence thresholds.
+9. Abstention and investigator review.
+
+Explain false merges and missed matches as system limitations to be managed, not as a separate research contribution.
+
+Explain why uncertain candidates should not be silently merged.
+
+## 3.9 Relationship Identification
+
+Explain how relationships are identified using evidence-supported information.
+
+Examples:
+- Person uses device.
+- Account accessed service.
+- Person communicated with another person.
+- Device associated with an account.
+- Event occurred at a location.
+- Record supports or contradicts a statement.
+
+Explain why co-occurrence does not automatically establish a relationship.
+
+Each relationship should retain:
+- Source evidence.
+- Derivation method.
+- Confidence or uncertainty.
+- Supporting records.
+- Conflicting records.
+- Review status.
+
+## 3.10 Evidence Graph
+
+Explain graph representation.
+
+Possible nodes:
+- People.
+- Devices.
+- Accounts.
+- Locations.
+- Events.
+- Evidence records.
+- Findings.
+
+Possible edges:
+- Uses.
+- Owns.
+- Communicated with.
+- Accessed.
+- Located at.
+- Participated in.
+- Mentioned in.
+- Supported by.
+- Contradicted by.
+
+Explain:
+- Nodes and edges.
+- Directed and undirected relationships.
+- Graph construction.
+- Graph traversal.
+- Filtering.
+- Evidence provenance.
+- Interactive visualization.
+
+Explain the use of NetworkX and React Flow.
+
+## 3.11 Timeline Reconstruction
+
+Explain:
+- Event timestamp extraction.
+- Timestamp normalization.
+- Time-zone handling.
+- Missing time zones.
+- Clock differences.
+- Approximate witness-reported times.
+- Temporal uncertainty.
+- Chronological ordering.
+- Entity-based filtering.
+
+Do not assume all timestamps are precise.
+
+Explain why a device location is not automatically a person's location.
+
+## 3.12 Analytical Engine
+
+Explain the three analytical approaches:
+
+### Rule-based analysis
+
+Examples:
+- Conflicting location observations.
+- Repeated account access.
+- Unusual sequences.
+- Missing expected records.
+- Inconsistent statements and event records.
+
+Rules should be explicit and inspectable.
+
+### Clustering and anomaly detection
+
+Discuss DBSCAN and Isolation Forest as candidate classical ML methods.
+
+For DBSCAN:
+- Density-based clustering.
+- Epsilon.
+- Minimum samples.
+- Feature selection.
+- Feature scaling.
+- Noise points.
+
+For Isolation Forest:
+- Isolation trees.
+- Anomaly scoring.
+- Feature representation.
+- Baseline data.
+
+Explain that these methods do not need manually labelled examples for every anomaly, although they still need appropriate data and parameter selection.
+
+Do not claim anomalies establish wrongdoing.
+
+### Contradiction and evidence-gap analysis
+
+Explain:
+- Apparent conflicts.
+- Missing records.
+- Incomplete evidence.
+- Alternative explanations.
+- Unresolved questions.
+
+Explain that conflicting records do not automatically establish which source is correct.
+
+## 3.13 AI-Assisted Investigation
+
+Explain the AI investigation workflow.
+
+The investigator asks a natural-language question.
+
+The system:
+1. Interprets the question.
+2. Selects appropriate controlled tools.
+3. Retrieves relevant evidence.
+4. Retrieves graph and timeline information.
+5. Assembles evidence context.
+6. Generates a response.
+7. Verifies citations and source references.
+8. Returns the answer with uncertainty and limitations.
+
+Use LangGraph as a possible orchestration framework, subject to implementation feasibility.
+
+Explain controlled read-only tools such as:
+
+- Search evidence records.
+- Retrieve a particular evidence record.
+- Inspect an entity.
+- Inspect relationships.
+- Retrieve timeline events.
+- List contradictions.
+- Inspect unresolved evidence gaps.
+
+Do not give the LLM unrestricted database or filesystem access.
+
+Explain that:
+- AI-generated claims are distinct from extracted observations.
+- AI cannot modify original evidence.
+- AI cannot silently merge entities.
+- AI cannot independently approve findings.
+- AI must be able to respond that evidence is insufficient.
+
+## 3.14 Citation Verification and Reporting
+
+Explain how AI-generated claims will be checked.
+
+Verification should examine:
+- Whether the cited record exists.
+- Whether it belongs to the correct case.
+- Whether the source locator is valid.
+- Whether the cited content supports the claim.
+- Whether the claim is an observation, inference or hypothesis.
+
+Explain report generation:
+- Investigation scope.
+- Evidence sources.
+- Processing methods.
+- Findings.
+- Supporting evidence.
+- Conflicting evidence.
+- Limitations.
+- Unresolved questions.
+- Analysis run information.
+
+## 3.15 Audit and Traceability
+
+Explain:
+- Evidence upload history.
+- Hash records.
+- Processing events.
+- Analysis runs.
+- Model and configuration versions.
+- Investigator decisions.
+- Report generation.
+- Source references.
+
+Explain that audit records help reconstruct system activity.
+
+Do not claim that a hash-chained audit log independently guarantees authenticity or prevents every possible form of tampering.
+
+---
+
+# PART 7 — DATA COLLECTION AND SYNTHETIC EVIDENCE GENERATION
+
+This section must be detailed because synthetic data is our exclusive data strategy.
+
+## 7.1 Why Synthetic Data?
+
+Explain:
+- Lack of access to real investigative evidence.
+- Privacy and confidentiality concerns.
+- Need for known reference answers.
+- Controlled scenario creation.
+- Repeatable testing.
+- Ability to create incomplete and conflicting records.
+- Suitability for undergraduate development and demonstration.
+
+Clearly state that results on synthetic data cannot establish real-world forensic validity.
+
+## 7.2 Synthetic Evidence Generator
+
+Design a separate synthetic data-generation component.
+
+It should generate fictional investigation scenarios containing:
+
+- People.
+- Devices.
+- Accounts.
+- Organizations.
+- Locations.
+- Events.
+- Communications.
+- Access records.
+- Transactions.
+- Device assignments.
+- Witness statements.
+
+Explain how these entities and events form a scenario model.
+
+## 7.3 Multi-format Evidence Generation
+
+Explain how scenario information is exported into different evidence formats:
+
+- CSV records.
+- JSON records.
+- Server and access logs.
+- EML email files.
+- TXT documents.
+- PDF reports.
+- DOCX statements.
+- Location exports.
+- Calendar records.
+- Image metadata.
+- Selected media metadata where feasible.
+
+The generated files should resemble realistic evidence formats without containing real personal information.
+
+## 7.4 Ground Truth
+
+Explain the separate ground-truth store.
+
+It should record:
+- Actual fictional identities.
+- Correct entity assignments.
+- Actual events.
+- Correct relationships.
+- Scenario timeline.
+- Expected findings.
+- Evidence-to-ground-truth mapping.
+
+Ground truth must be isolated from Forensiq's operational pipeline.
+
+Use it only for controlled evaluation.
+
+## 7.5 Scenario Variation
+
+Generate scenarios with:
+- Complete information.
+- Missing identifiers.
+- Similar names.
+- Conflicting attributes.
+- Duplicate records.
+- Different timestamp formats.
+- Time-zone variations.
+- Incomplete event sequences.
+- Conflicting statements.
+- Uncertain relationships.
+
+Explain how scenario variation tests the robustness of the platform.
+
+Do not claim the synthetic generator represents every real-world forensic condition.
+
+## 7.6 Dataset Organization
+
+Propose a clear logical organization, such as:
+
+Scenario
+- Scenario metadata.
+- Generated evidence files.
+- Ground-truth data.
+- Expected relationships.
+- Expected findings.
+- Generator version.
+- Random seed.
+- Scenario validation results.
+
+Explain how reproducibility can be supported through fixed seeds and generator versions.
+
+Do not invent dataset sizes or scenario counts as completed facts.
+
+## 7.7 Data Collection Workflow Diagram
+
+Include an editable TikZ diagram showing:
+
+Scenario definition
+→ Synthetic entities and events
+→ Evidence file generation
+→ Separate ground-truth generation
+→ Evidence upload into Forensiq
+→ Normal processing pipeline
+→ Output comparison against ground truth
+
+Make the separation between operational evidence and ground truth visually clear.
+
+---
+
+# PART 8 — MACHINE LEARNING AND MODEL DEVELOPMENT
+
+Explain honestly what requires training and what does not.
+
+Do not suggest training a large language model from scratch.
+
+Use existing pretrained models where appropriate.
+
+Proposed approach:
+
+| Component | Proposed approach |
+|---|---|
+| General entity extraction | Pretrained NLP/NER |
+| Structured identifiers | Regex and deterministic parsing |
+| Semantic retrieval | Pretrained sentence embeddings |
+| Exact matching | Deterministic matching |
+| Fuzzy matching | String similarity |
+| Attribute-based matching | Weighted comparison |
+| Clustering | DBSCAN if suitable |
+| Anomaly detection | Isolation Forest if suitable |
+| Entity-resolution classifier | Optional supervised extension if feasible |
+| LLM investigation | Existing local or accessible model, depending on hardware |
+
+Explain the distinction between:
+- Pretrained model usage.
+- Fitting an unsupervised algorithm.
+- Training a supervised classifier.
+- Fine-tuning a model.
+
+For supervised entity resolution, explain that labelled pairs and a proper train/validation/test strategy would be needed if we choose to implement it.
+
+However, do not make a custom supervised model a mandatory project dependency.
+
+The system should work without paid APIs.
+
+Explain that local model selection will be constrained by available CPU, RAM and GPU resources.
+
+---
+# PART 9 — REQUIRED SYSTEM ARCHITECTURE AND DFD DIAGRAMS
+
+Include only the following three diagrams in the proposal. Do not create separate diagrams for individual modules or workflows.
+
+All diagrams must be:
+- Created using editable LaTeX TikZ.
+- Black and white.
+- Academically styled and easy to read.
+- Properly captioned and labelled.
+- Consistent with the written system methodology.
+- Sized to fit within the university template's page margins.
+
+## Diagram 1: Overall System Architecture
+
+Create one comprehensive high-level architecture diagram showing the complete Forensiq system.
+
+Include the following components:
+
+**1. Investigator Interface**
+- React and TypeScript frontend.
+- Case management.
+- Evidence upload.
+- Evidence graph and timeline visualization.
+- AI investigation interface.
+- Reports and audit history.
+
+**2. Backend Application**
+- FastAPI.
+- REST API.
+- Request handling.
+- Job orchestration.
+
+**3. Core Processing and Intelligence Modules**
+- Evidence ingestion and preservation.
+- File identification and parsing.
+- Evidence normalization.
+- Entity and event extraction.
+- Entity resolution.
+- Relationship identification.
+
+**4. Investigation and Analysis Modules**
+- Evidence graph construction.
+- Timeline reconstruction.
+- Rule-based analysis.
+- Machine-learning-based analysis.
+- Contradiction and evidence-gap identification.
+
+**5. AI Investigation and Reporting**
+- Controlled evidence retrieval.
+- Semantic retrieval.
+- AI-assisted question answering.
+- Citation verification.
+- Report generation.
+
+**6. Data and Persistence Layer**
+- PostgreSQL.
+- pgvector.
+- Original and derived evidence storage.
+- Audit and analysis records.
+
+**7. Background Processing**
+- Background workers for long-running parsing and analysis tasks.
+
+Show the main data flows and relationships between these components. Make it clear that Forensiq uses a modular monolithic backend with background processing rather than a microservices architecture.
+
+## Diagram 2: DFD Level 0 — Context Diagram
+
+Create a genuine Data Flow Diagram Level 0 representing Forensiq as a single main process.
+
+External entities:
+- Investigator.
+- Synthetic Evidence Generator.
+- Ground-Truth Evaluator.
+
+Show the following data flows:
+
+**Investigator → Forensiq**
+- Case information.
+- Evidence files.
+- Investigation queries.
+- Review decisions.
+
+**Forensiq → Investigator**
+- Processing status.
+- Investigation results.
+- Evidence relationships.
+- Timeline information.
+- Reports.
+- AI-generated evidence-grounded responses.
+
+**Synthetic Evidence Generator → Forensiq**
+- Generated synthetic evidence files.
+
+**Synthetic Evidence Generator → Ground-Truth Evaluator**
+- Ground-truth reference information.
+
+**Forensiq → Ground-Truth Evaluator**
+- Extracted entities.
+- Identified relationships.
+- Generated findings.
+- Other outputs required for evaluation.
+
+The ground-truth information must never flow into Forensiq's operational investigation pipeline.
+
+Use proper DFD conventions and distinguish external entities, processes and data flows.
+
+## Diagram 3: DFD Level 1 — System Decomposition
+
+Decompose the main Forensiq process into the following processes:
+
+- 1.0 Case Management
+- 2.0 Evidence Ingestion and Preservation
+- 3.0 Evidence Processing and Normalization
+- 4.0 Entity and Event Intelligence
+- 5.0 Relationship and Graph Management
+- 6.0 Timeline and Analytical Processing
+- 7.0 AI-Assisted Investigation
+- 8.0 Reporting and Audit
+
+Show the following data stores:
+
+- D1: Case Database
+- D2: Evidence Metadata and Normalized Records
+- D3: Original Evidence Storage
+- D4: Entity and Relationship Store
+- D5: Analysis and Findings Store
+- D6: Audit Store
+- D7: Vector Index
+
+Show appropriate data flows between processes and data stores.
+
+Ensure that:
+- Evidence ingestion stores original files separately from extracted records.
+- Processing sends normalized records to entity and event intelligence.
+- Entity and relationship information supports graph construction.
+- Timeline and analytical processing use normalized events and investigation data.
+- AI investigation retrieves relevant evidence through controlled processes.
+- Reporting uses findings and verified evidence references.
+- Audit records capture relevant processing and investigator actions.
+
+The Level 1 DFD must be consistent with the Level 0 context diagram.
+
+**Important:** A DFD represents how data moves through the system. Do not turn it into a software component architecture diagram. Use appropriate DFD notation and labelled data flows.
+
+Do not create any additional standalone architecture, subsystem, sequence, workflow or data collection diagrams. Explain individual module workflows through written descriptions, tables and numbered steps instead.
+
+---
+
+# PART 10 — TECHNOLOGIES AND TOOLS
+
+Create a technology selection section with a table.
+
+Proposed technologies:
+
+| Layer | Technology |
+|---|---|
+| Frontend | React |
+| Language | TypeScript |
+| Frontend build | Vite |
+| Graph visualization | React Flow |
+| Backend | Python |
+| API framework | FastAPI |
+| Main database | PostgreSQL |
+| Vector retrieval | pgvector |
+| Graph analysis | NetworkX |
+| Evidence storage | Local filesystem initially |
+| PDF parsing | PyMuPDF |
+| DOCX parsing | python-docx |
+| Data processing | Pandas |
+| NLP | spaCy and selected pretrained models |
+| ML | scikit-learn |
+| Media processing | FFmpeg |
+| AI orchestration | LangGraph |
+| Testing | Pytest and Vitest |
+| Containerization | Docker Compose |
+
+Treat this as the proposed stack, not a set of technologies already implemented.
+
+For each important choice, explain:
+- What it does.
+- Why it is suitable.
+- Where it fits.
+- What alternatives exist.
+- Any limitations.
+
+Avoid long promotional descriptions of technologies.
+
+Do not introduce unnecessary Kafka, Kubernetes, Redis clusters, distributed microservices or dedicated graph infrastructure without a clear need.
+
+---
+
+# PART 11 — PROPOSED EXPERIMENTAL SETUP AND EVALUATION
+
+This chapter must explain how the completed platform will be tested.
+
+There is no separate research experiment or research question.
+
+The evaluation is a technical assessment of the system.
+
+## 11.1 Evaluation Dataset
+
+Use controlled synthetic investigation scenarios.
+
+Explain:
+- Scenario generation.
+- Evidence file creation.
+- Ground-truth maintenance.
+- Scenario variation.
+- Test case preparation.
+- Reproducibility.
+
+Do not claim that any evaluation has already been conducted.
+
+## 11.2 Functional Testing
+
+Test:
+- Case creation.
+- Evidence upload.
+- File validation.
+- Hash generation and verification.
+- Parsing.
+- Normalization.
+- Entity extraction.
+- Entity resolution.
+- Relationship identification.
+- Graph construction.
+- Timeline creation.
+- Analytical findings.
+- AI-assisted queries.
+- Citation verification.
+- Reporting.
+- Audit records.
+
+Explain unit, integration and end-to-end testing.
+
+##11.3 ## Evaluation Metrics
+
+The proposed Forensiq platform will be evaluated using controlled synthetic investigation scenarios. The evaluation will focus on the correctness of its core functionalities, the quality of evidence processing and correlation, the reliability of AI-assisted responses, and overall system performance.
+
+The following metrics will be used:
+
+| Evaluation Area | Metric | Purpose |
+|---|---|---|
+| Functional Testing | Test Pass Rate | Measures the percentage of functional test cases successfully completed by the system. |
+| Evidence Processing | Processing Success Rate | Measures the percentage of supported evidence files successfully processed. |
+| Entity and Relationship Extraction | Precision, Recall and F1-score | Measures how accurately the system identifies entities and relationships compared with the known ground truth. |
+| AI-Assisted Investigation | Citation Validity | Measures whether the evidence references provided in AI responses correctly point to existing evidence records and their source locations. |
+| AI-Assisted Investigation | Unsupported Claim Rate | Measures the proportion of AI-generated factual claims that are not supported by the retrieved evidence. |
+| System Performance | Processing Time | Measures the time required to process evidence files and complete analysis tasks. |
+
+For quantitative evaluation, precision, recall and F1-score will be calculated by comparing the system's extracted entities and relationships against the ground truth generated for each synthetic scenario.
+
+The test pass rate and processing success rate will be calculated as:
+
+\[
+\text{Test Pass Rate} =
+\frac{\text{Passed Test Cases}}{\text{Total Test Cases}}
+\times 100
+\]
+
+\[
+\text{Processing Success Rate} =
+\frac{\text{Successfully Processed Files}}{\text{Total Supported Files}}
+\times 100
+\]
+
+Precision, recall and F1-score will be calculated as:
+
+\[
+\text{Precision} = \frac{TP}{TP+FP}
+\]
+
+\[
+\text{Recall} = \frac{TP}{TP+FN}
+\]
+
+\[
+F1 = 2 \times \frac{\text{Precision}\times\text{Recall}}
+{\text{Precision}+\text{Recall}}
+\]
+
+Here, TP represents correctly identified entities or relationships, FP represents incorrectly identified ones, and FN represents entities or relationships that the system failed to identify.
+
+AI responses will be checked to determine whether their evidence references are valid and whether their factual claims are supported by the referenced records. System performance will be assessed by recording processing and analysis times across different synthetic evidence scenarios.
+
+The evaluation will help determine whether Forensiq meets its intended functional and technical requirements. Since the evaluation uses synthetic evidence, the results will demonstrate the platform's performance under controlled conditions and will not be treated as proof of its effectiveness in real-world forensic investigations.
+
+## 11.4 Test Scenarios
+
+Create a table of proposed synthetic test scenarios, for example:
+
+1. Records containing consistent identifiers.
+2. Different entities with similar names.
+3. Missing identifiers.
+4. Conflicting attributes.
+5. Multiple sources describing the same event.
+6. Inconsistent timestamps.
+7. Conflicting witness statements and machine records.
+8. Incomplete evidence.
+9. Multiple events involving shared devices or accounts.
+10. Evidence with malformed or unsupported file formats.
+
+For each scenario, explain which subsystem it tests.
+
+## 11.5 Performance Testing
+
+Explain how we will measure:
+- Evidence processing time.
+- Analysis execution time.
+- API response time.
+- Memory use.
+- CPU use.
+- GPU use where relevant.
+- Behaviour as evidence volume increases.
+
+Do not promise enterprise-level scalability.
+
+State that practical limits will be established through testing.
+
+## 11.6 Traceability and AI Reliability
+
+Explain how to check:
+- Derived record-to-original evidence mapping.
+- Relationship-to-source mapping.
+- Finding-to-supporting-record mapping.
+- Citation existence.
+- Citation semantic support.
+- Analysis run reproducibility.
+
+## 11.7 Limitations of Evaluation
+
+Explicitly acknowledge:
+- Synthetic data cannot represent every real-world forensic scenario.
+- A synthetic generator may introduce assumptions or bias.
+- Evaluation depends on the quality of ground-truth generation.
+- Predefined scenarios may favour the implemented processing logic.
+- Real-world deployment would require additional validation and professional oversight.
+
+Do not claim the system is forensically validated for legal use.
+
+---
+
+# PART 12 — EXPECTED OUTPUTS
+
+Explain the concrete expected deliverables:
+
+1. A functioning web-based digital investigation platform.
+2. Case management module.
+3. Evidence ingestion and preservation module.
+4. Multi-format parsing and normalization pipeline.
+5. Entity and event extraction module.
+6. Entity-resolution and relationship-identification mechanisms.
+7. Interactive evidence graph.
+8. Timeline reconstruction.
+9. Rule-based and selected ML analysis.
+10. AI-assisted investigation interface.
+11. Evidence-grounded response and citation verification.
+12. Report generation and audit history.
+13. Synthetic evidence generator.
+14. Synthetic investigation scenarios with separate ground truth.
+15. Technical documentation and testing results.
+
+Clearly distinguish expected deliverables from future extensions.
+
+---
+
+# PART 13 — CONCLUSION
+
+Write a proper academic conclusion to the proposal.
+
+It should:
+- Restate the problem.
+- Summarize the proposed solution.
+- Explain the main system components.
+- Explain the use of synthetic evidence.
+- Summarize the evaluation approach.
+- Explain the expected value of the platform.
+- Acknowledge its intended limitations.
+
+Do not claim the project has already solved the problem.
+
+Do not claim successful experimental results.
+
+Do not add a separate research conclusion or research contribution.
+
+---
+
+# PART 14 — GANTT CHART
+
+**IMPORTANT: DO NOT GENERATE THE GANTT CHART OR TIME SCHEDULE.**
+
+We will prepare it separately later.
+
+Do not create a Gantt chart.
+Do not invent dates.
+Do not create a project calendar.
+Do not include a fabricated schedule.
+
+If the university template requires a time-schedule chapter, leave a clearly marked placeholder or omit the chapter as appropriate to the template. Do not alter the remaining chapter numbering unnecessarily without considering the template's structure.
+
+---
+
+# PART 15 — WRITING STYLE AND HUMANIZATION
+
+This is a university engineering proposal written by undergraduate students.
+
+The writing should sound like a careful, knowledgeable student engineering team.
+
+Use natural, clear, formal academic English.
+
+Requirements:
+
+1. Avoid generic AI-generated introductions.
+2. Avoid repetitive paragraph structures.
+3. Avoid excessive use of words such as "robust", "seamless", "revolutionary", "cutting-edge", "comprehensive", "transformative" and "leveraging".
+4. Avoid unnecessary jargon.
+5. Define technical terms before using them extensively.
+6. Explain design decisions rather than merely naming technologies.
+7. Use concise paragraphs.
+8. Use active voice where appropriate.
+9. Maintain logical transitions between sections.
+10. Avoid repeating the same explanation in multiple chapters.
+11. Use accurate technical language.
+12. Use citations for factual and theoretical claims.
+13. Avoid unsupported claims.
+14. Avoid exaggerated project importance.
+15. Do not make the writing sound like marketing material.
+
+Do not intentionally introduce grammatical mistakes to make the document appear human-written.
+
+Do not write statements like "As an AI language model."
+
+Do not mention plagiarism detectors or AI detectors in the proposal.
+
+The final document must be suitable for submission to a university project supervisor after student review.
+
+---
+
+# PART 16 — LATEX IMPLEMENTATION REQUIREMENTS
+
+Generate a complete, compilable LaTeX project.
+
+Use a clean directory structure, for example:
+
+Forensiq_Proposal/
+|
+|-- main.tex
+|-- titlepage.tex
+|-- references.bib
+|
+|-- chapters/
+|   |-- introduction.tex
+|   |-- literature_review.tex
+|   |-- proposed_methodology.tex
+|   |-- proposed_experimental_setup.tex
+|   |-- expected_output.tex
+|
+|-- figures/
+|   |-- architecture.tex
+|   |-- ingestion.tex
+|   |-- processing.tex
+|   |-- entity_event.tex
+|   |-- evidence_graph.tex
+|   |-- timeline.tex
+|   |-- analytical_engine.tex
+|   |-- ai_investigation.tex
+|   |-- reporting_audit.tex
+|   |-- synthetic_data.tex
+|   |-- dfd_level0.tex
+|   |-- dfd_level1.tex
+|   |-- system_workflow.tex
+|
+|-- Images/
+|   |-- university_logo.png
+|
+|-- README.md
+
+Adapt the structure to the original template.
+
+Requirements:
+- Main file must compile.
+- All referenced files must exist.
+- All figures must have valid labels and captions.
+- All citations must resolve.
+- All bibliography entries must be valid.
+- Tables must fit within page margins.
+- Diagrams must be readable.
+- Avoid overfull boxes.
+- Avoid broken references.
+- Avoid undefined citations.
+- Avoid missing files.
+- Avoid accidental colour.
+- Keep formatting consistent with the university template.
+
+Use editable TikZ source for diagrams.
+
+Use BibTeX or the bibliography system already used by the university template. Do not change citation style unnecessarily.
+
+Do not put the entire proposal in one enormous .tex file if the template supports modular chapter files.
+
+---
+
+# PART 17 — REQUIRED WORKFLOW: DO NOT WRITE EVERYTHING WITHOUT CHECKING
+
+Follow this sequence.
+
+## Stage 1: Inspect
+
+1. Extract and inspect the original template ZIP.
+2. Identify its exact formatting and structure.
+3. Inspect all provided Forensiq context documents.
+4. Resolve conflicts between old and new project decisions.
+5. Treat the instructions in this prompt as authoritative where older notes conflict.
+
+## Stage 2: Literature research
+
+1. Search for relevant academic sources.
+2. Verify the publication details.
+3. Read the available original papers or authoritative pages.
+4. Create a literature matrix:
+
+| Source | Problem | Method | Findings | Limitations | Relevance to Forensiq |
+
+5. Identify the most relevant prior systems.
+6. Check that claims and citations are supported.
+7. Exclude unverified references.
+
+Do not start writing the literature review before doing this work.
+
+## Stage 3: Proposal outline
+
+Create a detailed section-by-section outline.
+
+Check:
+- Whether all required topics are covered.
+- Whether the objectives align with the proposed modules.
+- Whether the methodology actually addresses the problem statements.
+- Whether the evaluation metrics correspond to the objectives.
+- Whether the architecture is feasible.
+- Whether data generation and ground truth are separated.
+
+## Stage 4: Technical consistency review
+
+Before writing final LaTeX, verify:
+
+- Architecture consistency.
+- Database responsibilities.
+- Data flow.
+- DFD correctness.
+- Evidence provenance.
+- Entity-resolution workflow.
+- Timeline workflow.
+- AI tool boundaries.
+- Synthetic data isolation.
+- Evaluation design.
+
+## Stage 5: Write the proposal
+
+Generate all required chapters and diagrams in the original university format.
+
+Use original academic prose.
+
+Do not use fabricated results.
+
+## Stage 6: Compile and inspect
+
+Compile the complete LaTeX project.
+
+Run LaTeX and bibliography compilation as many times as needed.
+
+Inspect the resulting PDF.
+
+Check:
+- Title page.
+- Contents.
+- Heading hierarchy.
+- Page numbering.
+- Tables.
+- Equations.
+- Figures.
+- Diagram legibility.
+- Page breaks.
+- Bibliography.
+- Citations.
+- Margins.
+- Font consistency.
+
+Fix all compilation errors and major warnings.
+
+## Stage 7: Final academic audit
+
+Perform the following checks.
+
+### Content consistency
+- Do all objectives match the methodology?
+- Does each objective have an appropriate evaluation method?
+- Are all promised modules represented in the architecture?
+- Are all architecture modules explained?
+- Does the data collection chapter match the synthetic-only decision?
+- Are there any leftover references to public datasets as required project inputs?
+- Are there any leftover research questions or hypotheses?
+- Are there any old entity-resolution propagation research experiments?
+- Is there any Gantt chart or invented schedule?
+
+### Technical accuracy
+- Are technologies used for appropriate purposes?
+- Are ML training requirements accurately described?
+- Are graph relationships evidence-supported?
+- Are timestamps handled realistically?
+- Are citations checked for semantic support?
+- Are AI limitations explained?
+- Are integrity and provenance claims accurate?
+
+### Academic integrity
+- Is every factual claim properly supported?
+- Are all references genuine?
+- Are paper titles, authors, dates and DOIs correct?
+- Are source ideas paraphrased originally?
+- Are citations placed next to the relevant claims?
+- Are any statements copied too closely?
+- Are any novelty claims unsupported?
+
+### LaTeX quality
+- Does the project compile?
+- Are there missing citations?
+- Are there broken references?
+- Are there missing figures?
+- Are diagrams readable?
+- Is the output consistent with the university template?
+
+---
+
+# PART 18 — FINAL DELIVERABLES
+
+Provide:
+
+1. Complete LaTeX project directory.
+2. Main `.tex` file.
+3. All chapter `.tex` files.
+4. Bibliography `.bib` file.
+5. All editable TikZ diagram files.
+6. Any required image assets from the supplied template.
+7. A README with compilation instructions.
+8. A compiled PDF proposal.
+9. A separate reference verification report listing the sources checked and any unresolved bibliographic uncertainties.
+10. A concise final checklist showing what has been verified and what still requires student or supervisor confirmation.
+
+Do not claim compilation success unless you actually compiled the project.
+
+Do not claim every reference has been verified unless you checked it.
+
+Do not silently omit difficult sections.
+
+If something cannot be verified or completed, state it clearly and leave a properly identified item for student review.
+
+The final result should be a complete, coherent and technically defensible university major project proposal.
+
+**Most important instruction: The proposal must describe one consistent project. Do not mix the old research-oriented Forensiq direction with our final product-oriented, synthetic-data-only direction.**

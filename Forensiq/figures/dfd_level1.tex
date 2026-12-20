@@ -1,0 +1,86 @@
+% Figure: DFD Level 1 (decomposition of process 0) for Forensiq
+% Editable TikZ, black and white. Data stores use the open-ended rectangle notation.
+\newcommand{\dfdstore}[4]{%
+  % #1 node name, #2 coordinate, #3 text, #4 minimum width
+  \node[font=\scriptsize, align=center, minimum height=0.62cm, minimum width=#4] (#1) at #2 {#3};
+  \draw[thick] (#1.north west) -- (#1.north east);
+  \draw[thick] (#1.south west) -- (#1.south east);
+  \draw[thick] (#1.north west) -- (#1.south west);
+}
+\begin{figure}[H]
+  \centering
+  \resizebox{0.88\textwidth}{!}{%
+  \begin{tikzpicture}[
+      font=\scriptsize,
+      >=Stealth,
+      proc/.style={draw, thick, circle, minimum size=2.5cm, text width=1.95cm,
+                   align=center, inner sep=1pt},
+      arr/.style={-{Latex[length=1.8mm]}, thick},
+      bi/.style={{Latex[length=1.8mm]}-{Latex[length=1.8mm]}, thick},
+      lbl/.style={font=\tiny, align=center, inner sep=1.2pt, fill=white}
+    ]
+
+    % ---------- Processes: top row (left to right) ----------
+    \node[proc] (P1) at (-6.1,0)  {\textbf{1.0}\\Case\\Management};
+    \node[proc] (P2) at (-2.05,0) {\textbf{2.0}\\Evidence\\Ingestion and\\Preservation};
+    \node[proc] (P3) at (2.05,0)  {\textbf{3.0}\\Evidence Processing\\and Normalization};
+    \node[proc] (P4) at (6.1,0)   {\textbf{4.0}\\Entity and Event\\Intelligence};
+
+    % ---------- Data stores: upper row ----------
+    \dfdstore{D1}{(-6.1,-2.9)}{D1: Case Database}{2.7cm}
+    \dfdstore{D3}{(-2.05,-2.9)}{D3: Original Evidence\\Storage}{3.3cm}
+    \dfdstore{D2}{(2.05,-2.9)}{D2: Evidence Metadata and\\Normalized Records}{3.8cm}
+    \dfdstore{D4}{(6.1,-2.9)}{D4: Entity and Relationship\\Store}{3.8cm}
+
+    % ---------- Processes: lower row ----------
+    \node[proc] (P8) at (-6.1,-6.0) {\textbf{8.0}\\Reporting\\and Audit};
+    \node[proc] (P7) at (-2.05,-6.0) {\textbf{7.0}\\AI-Assisted\\Investigation};
+    \node[proc] (P6) at (2.05,-6.0)  {\textbf{6.0}\\Timeline and\\Analytical\\Processing};
+    \node[proc] (P5) at (6.1,-6.0)   {\textbf{5.0}\\Relationship and\\Graph Management};
+
+    % ---------- Data stores: lower row ----------
+    \dfdstore{D6}{(-6.1,-8.8)}{D6: Audit Store}{2.7cm}
+    \dfdstore{D7}{(-2.05,-8.8)}{D7: Vector Index}{2.7cm}
+    \dfdstore{D5}{(2.05,-8.8)}{D5: Analysis and\\Findings Store}{3.3cm}
+
+    % ---------- Flows: top row ----------
+    \draw[arr] (P1) -- node[lbl, above]{case info,\\evidence} (P2);
+    \draw[arr] (P2) -- node[lbl, above]{queued\\files} (P3);
+    \draw[arr] (P3) -- node[lbl, above]{extracted\\records} (P4);
+
+    % ---------- Flows: upper stores ----------
+    \draw[bi] (P1.south) -- node[lbl, right]{case\\records} (D1.north);
+    \draw[arr] (P2.south) -- node[lbl, right]{original file,\\SHA-256} (D3.north);
+    \draw[arr] (D3.north east) -- node[lbl, left, pos=0.45]{original\\files} (P3.south west);
+    \draw[bi] (P3.south) -- node[lbl, right]{normalized records\\and metadata} (D2.north);
+
+    \draw[arr] ([xshift=-0.8cm]P4.south) -- node[lbl, left]{entities,\\candidates}
+      ([xshift=-0.8cm]D4.north);
+    \draw[arr] ([xshift=0.8cm]D4.north) -- node[lbl, right]{resolved\\entities}
+      ([xshift=0.8cm]P4.south);
+
+    % ---------- Flows: retrieval ----------
+    \draw[arr] (D2.south west) -- node[lbl, pos=0.35, above]{evidence records\\for retrieval} (P7.north);
+
+    % ---------- Flows: lower row and lower stores ----------
+    \draw[arr] ([xshift=-0.8cm]P5.north) -- node[lbl, left]{relationship\\records}
+      ([xshift=-0.8cm]D4.south);
+    \draw[bi] ([xshift=0.8cm]D4.south) -- node[lbl, right]{entities /\\evidence links}
+      ([xshift=0.8cm]P5.north);
+
+    \draw[arr] (P5) -- node[lbl, above]{relationships,\\graph} (P6);
+    \draw[arr] (P6) -- node[lbl, above]{findings,\\timeline, gaps} (P7);
+    \draw[arr] (P7) -- node[lbl, above]{verified\\answers} (P8);
+
+    \draw[arr] (P6.south) -- node[lbl, right]{timeline,\\findings} (D5.north);
+    \draw[bi] (P7.south) -- node[lbl, right]{similarity\\search} (D7.north);
+    \draw[arr] (P8.south) -- node[lbl, right]{reports,\\audit records} (D6.north);
+  \end{tikzpicture}
+  }
+  \caption{DFD Level 1 decomposing process 0 into eight processes and seven data stores.
+  Original evidence (D3) is stored separately from metadata and normalized records (D2),
+  and AI-assisted investigation (7.0) retrieves evidence only through defined flows.
+  Flows across the system boundary with the Investigator, Synthetic Evidence Generator
+  and Ground-Truth Evaluator are shown in Figure~\ref{fig:dfd0}.}
+  \label{fig:dfd1}
+\end{figure}

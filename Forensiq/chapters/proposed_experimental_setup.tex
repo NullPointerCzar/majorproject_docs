@@ -1,0 +1,130 @@
+\chapter{Proposed Experimental Setup}
+This chapter defines the environment, data, testing, metrics, scenarios and
+limitations. No evaluation has been carried out yet.
+
+\section{Experimental Environment}
+Development and testing use team laptops with a multi-core CPU, at least
+8\,GB RAM and enough disk for synthetic evidence and local model files. Exact
+configurations are recorded with performance results; no GPU is assumed, and a
+CPU-run model is small and quantised, with its name and settings reported. The
+runtime includes PostgreSQL with pgvector,
+Python/FastAPI and the selected parsing, NLP and ML libraries, Node.js with
+Vite, FFmpeg and Docker Compose.
+
+\section{Evaluation Dataset}
+Evaluation uses the controlled scenarios of Section~3.13, each generated from a
+fixed definition and seed, uploaded through the normal interface and processed
+by the standard pipeline. Ground truth is read only by the evaluation script
+after Forensiq produces its outputs.
+
+\section{Functional Testing}
+Unit tests cover individual functions, integration tests module interactions
+and end-to-end tests complete scenarios from case creation to report
+generation. Tested areas are case management and access; upload and archive
+validation; SHA-256 generation; parsing of each format and malformed files;
+normalization and warnings; entity and event extraction; entity resolution and
+review; relationships with evidence links; graph construction; timeline
+uncertainty; rule-based, clustering and anomaly analysis; AI tool restrictions,
+citation verification and abstention; reports; and audit records.
+
+\section{Evaluation Metrics}
+Metrics are computed against ground truth except processing time.
+
+\begin{table}[H]
+  \caption{Proposed evaluation metrics.}
+  \label{tab:metrics}
+  \small
+  \centering
+  \begin{tabular}{|p{2.9cm}|p{3.6cm}|p{5.4cm}|}
+    \hline
+    \textbf{Area} & \textbf{Metric} & \textbf{Purpose} \\
+    \hline
+    Functional testing & Test pass rate & Percentage of functional cases passed. \\
+    Evidence processing & Processing success rate & Percentage of supported files processed successfully. \\
+    Extraction & Precision, recall, F1-score & Agreement of entities and relationships with ground truth. \\
+    AI assistance & Citation validity & Citations point to existing records with valid locators. \\
+    AI assistance & Unsupported claim rate & Factual claims not supported by retrieved evidence. \\
+    Performance & Processing time & Time to process files and analysis tasks. \\
+    \hline
+  \end{tabular}
+\end{table}
+
+Pass rate and success rate are:
+\begin{equation}
+  \text{Pass Rate} =
+  \frac{\text{Passed Cases}}{\text{All Cases}} \times 100 ,
+  \qquad
+  \text{Success Rate} =
+  \frac{\text{Processed Files}}{\text{Supported Files}} \times 100 .
+  \label{eq:passrate}
+\end{equation}
+Extraction uses
+\begin{equation}
+  \text{Precision} = \frac{TP}{TP+FP}, \qquad
+  \text{Recall} = \frac{TP}{TP+FN}, \qquad
+  F1 = 2 \frac{\text{Precision} \times \text{Recall}}
+           {\text{Precision} + \text{Recall}},
+  \label{eq:pr}
+\end{equation}
+counting correctly identified, incorrectly identified and missed items. For
+assistant responses, citation validity ($CV$) and unsupported claim rate
+($UCR$) are:
+\begin{equation}
+  CV = \frac{\text{Valid Citations}}{\text{All Citations}} \times 100 ,
+  \qquad
+  UCR = \frac{\text{Unsupported Claims}}{\text{All Claims}} \times 100 .
+  \label{eq:citation}
+\end{equation}
+A citation is valid when it points to a record in the same case whose locator
+resolves; a claim is unsupported when review finds no cited record supporting
+it. Performance uses per-stage time, API response time, memory, CPU and any GPU
+use as scenario sizes increase.
+
+\section{Test Scenarios}
+Table~\ref{tab:scenarios} lists the proposed scenarios; expected outputs are
+defined in ground truth before each run.
+
+\begin{table}[H]
+  \caption{Proposed synthetic test scenarios and the subsystems they test.}
+  \label{tab:scenarios}
+  \small
+  \centering
+  \begingroup\footnotesize\linespread{1.0}\selectfont
+  \begin{tabular}{|c|p{6.4cm}|p{4.7cm}|}
+    \hline
+    \textbf{No.} & \textbf{Scenario} & \textbf{Subsystem tested} \\
+    \hline
+    1 & Records containing consistent identifiers & Ingestion, parsing, normalization, extraction \\
+    2 & Different entities with similar names & Entity extraction, entity resolution, review queue \\
+    3 & Records with missing identifiers & Entity resolution, uncertainty representation \\
+    4 & Records with conflicting attributes & Entity resolution, contradiction analysis \\
+    5 & Multiple sources describing the same event & Event extraction, relationship identification, timeline \\
+    6 & Inconsistent timestamps and time zones & Normalization, timeline reconstruction \\
+    7 & Conflicting witness statements and machine records & Rule-based analysis, contradiction detection \\
+    8 & Incomplete evidence with expected records missing & Evidence-gap identification \\
+    9 & Multiple events involving shared devices or accounts & Evidence graph, relationship identification \\
+    10 & Malformed or unsupported file formats & Ingestion validation, parser error handling, audit records \\
+    \hline
+  \end{tabular}
+  \endgroup
+\end{table}
+
+\section{Performance Testing}
+Per-stage time, API response time and resource use are recorded as evidence
+volume increases to identify practical limits, establishing volumes workable on
+test hardware rather than enterprise scalability.
+
+\section{Traceability and AI Reliability}
+Traceability is checked by sampling derived items and following links to the
+original file and locator, confirming existence, matching digest and resolving
+locator. For AI responses, evaluation checks citation existence, claim support and
+separation of observations from inferences. Deterministic steps are re-run to
+confirm reproducibility.
+
+\section{Limitations of Evaluation}
+Synthetic data cannot represent every real scenario, and the generator encodes
+team assumptions, which may introduce bias. Results depend on ground-truth
+quality, and predefined scenarios may favour logic designed alongside them.
+Local results do not establish performance at larger scale; real-world use
+requires independent data, practitioner review and oversight, and the results
+will not establish forensic validation or legal suitability.

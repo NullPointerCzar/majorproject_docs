@@ -1,0 +1,46 @@
+% Figure: DFD Level 0 (Context Diagram) for Forensiq (editable TikZ, black and white)
+\begin{figure}[H]
+  \centering
+  \resizebox{0.95\textwidth}{!}{%
+  \begin{tikzpicture}[
+      font=\scriptsize,
+      >=Stealth,
+      entity/.style={draw, thick, rectangle, minimum width=2.6cm, minimum height=1.1cm,
+                     align=center, inner sep=4pt},
+      proc/.style={draw, thick, circle, minimum size=2.8cm, align=center, inner sep=3pt},
+      arr/.style={-{Latex[length=2mm]}, thick},
+      lbl/.style={font=\tiny, align=center, inner sep=2pt, fill=white}
+    ]
+
+    \node[entity] (INV) at (-6.4,0) {\textbf{Investigator}};
+    \node[proc]   (F)   at (0,0)    {\textbf{0}\\Forensiq};
+    \node[entity] (GEN) at (0,4.4)  {\textbf{Synthetic Evidence}\\Generator};
+    \node[entity] (GTE) at (6.2,2.2) {\textbf{Ground-Truth}\\Evaluator};
+
+    % Investigator -> Forensiq
+    \draw[arr] ([yshift=3mm]INV.east) -- node[lbl, above, pos=0.5]{case information, evidence files,\\ investigation queries, review decisions}
+      ([yshift=3mm]F.west);
+    % Forensiq -> Investigator
+    \draw[arr] ([yshift=-3mm]F.west) -- node[lbl, below, pos=0.5]{processing status, results, relationships,\\ timeline, reports, AI responses}
+      ([yshift=-3mm]INV.east);
+
+    % Generator -> Forensiq
+    \draw[arr] (GEN.south) -- node[lbl, right]{generated synthetic\\ evidence files} (F.north);
+
+    % Generator -> Ground-Truth Evaluator (bypasses Forensiq)
+    \draw[arr] (GEN.north) -- (0,5.5) -- (6.2,5.5) -- (GTE.north);
+    \node[lbl, above] at (3.1,5.5) {ground-truth reference data};
+
+    % Forensiq -> Ground-Truth Evaluator
+    \draw[arr] (F.east) -- node[lbl, below, pos=0.45]{extracted entities, relationships,\\ findings, evaluation outputs} (GTE.west);
+
+    % Note on separation
+    \node[draw, dashed, font=\tiny, align=center, inner sep=3pt] at (4.6,-2.0)
+      {Ground truth never enters\\ Forensiq's operational pipeline};
+  \end{tikzpicture}
+  }
+  \caption{DFD Level 0 (context diagram). Forensiq is shown as a single process with three
+  external entities. Ground-truth data flows only from the generator to the evaluator and
+  is isolated from the operational investigation pipeline.}
+  \label{fig:dfd0}
+\end{figure}
