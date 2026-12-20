@@ -50,8 +50,12 @@ Requirements follow from Chapters~1 and~2; priority is core (C), extended (E)
 or optional (O).
 
 \subsection{Functional Requirements}
-\begingroup\footnotesize\linespread{1.0}\selectfont
-\begin{longtable}{|p{1.1cm}|p{9.6cm}|c|}
+\begingroup
+\footnotesize\linespread{1.15}\selectfont
+\renewcommand{\arraystretch}{1.25}
+\setlength{\tabcolsep}{5pt}
+\hyphenpenalty=10000\exhyphenpenalty=10000
+\begin{longtable}{|>{\centering\arraybackslash}p{1.1cm}|>{\raggedright\arraybackslash}p{11.0cm}|>{\centering\arraybackslash}p{1.3cm}|}
   \caption{Functional requirements of Forensiq.}
   \label{tab:functional}\\
   \hline
@@ -62,26 +66,42 @@ or optional (O).
   \textbf{ID} & \textbf{Requirement} & \textbf{Priority} \\
   \hline
   \endhead
-  \hline
-  \endfoot
   FR-01 & Create, update, list, reopen and archive cases with metadata and status. & C \\
+  \hline
   FR-02 & Upload files or archives with validation of size, archive structure and unsafe paths. & C \\
+  \hline
   FR-03 & Preserve each original unchanged, compute its SHA-256 digest and record it with metadata. & C \\
+  \hline
   FR-04 & Identify file format from content and structure and select the appropriate parser. & C \\
+  \hline
   FR-05 & Parse supported formats into normalized records retaining source locators. & C \\
+  \hline
   FR-06 & Extract entities and events from records and report extraction warnings. & C \\
+  \hline
   FR-07 & Generate and score candidate entity matches and expose uncertain candidates for review. & C \\
+  \hline
   FR-08 & Identify evidence-supported relationships between entities and retain supporting records. & C \\
+  \hline
   FR-09 & Build an interactive evidence graph with filtering and provenance on nodes and edges. & C \\
+  \hline
   FR-10 & Reconstruct a timeline with timestamp normalisation and explicit uncertainty. & C \\
+  \hline
   FR-11 & Run rule-based checks for conflicts, unusual sequences and missing expected records. & C \\
+  \hline
   FR-12 & Run selected machine-learning analysis and present outputs as leads, not conclusions. & E \\
+  \hline
   FR-13 & Identify apparent contradictions and potential evidence gaps from processed records. & C \\
+  \hline
   FR-14 & Answer investigator questions through controlled read-only tools, with citations and the option to state that evidence is insufficient. & C \\
+  \hline
   FR-15 & Verify that cited records exist, belong to the case and are correctly referenced. & C \\
+  \hline
   FR-16 & Generate reports with scope, sources, methods, findings, supporting and conflicting evidence, limitations and open questions. & C \\
+  \hline
   FR-17 & Record audit entries for uploads, processing, analysis runs, decisions and reports. & C \\
+  \hline
   FR-18 & Generate synthetic scenarios and evidence files, keeping ground truth in a separate store. & C \\
+  \hline
 \end{longtable}
 \endgroup
 
@@ -223,32 +243,44 @@ Table~\ref{tab:technology} lists the proposed technology stack.
 \begin{table}[H]
   \caption{Technology selection for Forensiq.}
   \label{tab:technology}
-  \begingroup\scriptsize\linespread{1.0}\selectfont
-  \setlength{\tabcolsep}{3pt}
   \centering
-  \begin{tabular}{|p{2.3cm}|p{5.6cm}|p{5.8cm}|}
+  \begingroup
+  \footnotesize\linespread{1.15}\selectfont
+  \renewcommand{\arraystretch}{1.25}
+  \setlength{\tabcolsep}{5pt}
+  \hyphenpenalty=10000\exhyphenpenalty=10000
+  \begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash\hsize=0.503\hsize}X
+      |>{\raggedright\arraybackslash\hsize=1.226\hsize}X
+      |>{\raggedright\arraybackslash\hsize=1.271\hsize}X|}
     \hline
     \textbf{Layer} & \textbf{Technology} & \textbf{Purpose} \\
     \hline
     Interface & React, TypeScript, Vite, React Flow &
     Case workspace and interactive evidence graph \\
+    \hline
     Backend & Python, FastAPI &
     REST API, core modules and background workers \\
+    \hline
     Storage & PostgreSQL, pgvector, local filesystem &
     Case metadata, embeddings, originals and derived artefacts \\
+    \hline
     Parsing and analysis & PyMuPDF, python-docx, Pandas, NetworkX &
     Format parsing, normalization, graph building and paths \\
+    \hline
     NLP and machine learning & spaCy, pretrained models, scikit-learn,
     DBSCAN, Isolation Forest &
     Extraction, embeddings, clustering and outlier scoring \\
+    \hline
     Media & FFmpeg &
     Audio and video metadata \\
+    \hline
     Investigation assistant & LangGraph (candidate), local pretrained model &
     Controlled read-only tool use and cited responses \\
+    \hline
     Testing and deployment & Pytest, Vitest, Docker Compose &
     Unit tests and local deployment without paid services \\
     \hline
-  \end{tabular}
+  \end{tabularx}
   \endgroup
 \end{table}
 
@@ -274,7 +306,12 @@ process 6.0 derives timelines, anomalies and findings into D5; process 7.0
 retrieves evidence, including semantic search via D7, and sends verified
 answers to reporting; process 8.0 writes reports and audit records to D6.
 
-\input{figures/dfd_level1}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth,height=0.85\textheight,keepaspectratio]{figures/dfd1.png}
+  \caption{DFD Level 1: System Decomposition}
+  \label{fig:dfd1}
+\end{figure}
 
 \section{Data Collection}
 Synthetic evidence is used exclusively: real evidence is unavailable to an
@@ -298,7 +335,12 @@ holds metadata, evidence, ground truth, expected outputs, generator version,
 seed and validation results, so fixing the seed regenerates the same files.
 Figure~\ref{fig:datacollection} shows the workflow.
 
-\input{figures/synthetic_data}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth,height=0.85\textheight,keepaspectratio]{figures/DataCollectionandEvaluationWorkflow.png}
+  \caption{Data Collection and Evaluation Workflow}
+  \label{fig:datacollection}
+\end{figure}
 
 \section{Model Testing}
 Unit tests cover parsing, normalization, similarity scoring and citation

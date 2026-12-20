@@ -1,0 +1,25 @@
+For documentation, existing department approved formatting guidelines can be used. In
+general, following formatting guidelines can be met:
+1. Document layout: standard A4 paper
+2. Font style and size: font typeface: Times New Roman font, for chapter title: 16 pt
+(Bold), section headings: 14 pt (Bold), sub headings: 13 pt (Bold), body text: 12 pt
+(Normal), figure/table captions: 10 pt (bold and italic)
+3. Line spacing and paragraph format: line spacing: 1.5 lines, paragraph spacing: 6
+pt after and before, text alignment: justified
+4. Margins: Left: 1.5 inch, right: 1 inch, top: 1 inch, bottom: 1 inch
+5. Page numbering: roman numerals (i, ii, iii, etc) for preliminary pages, Arabic
+numerals (1, 2, 3, etc) for main chapters. Page numbers should be placed in
+bottom center with font size 11.
+6. Headings and Numbering: Chapters numbering format: Chapter 1: Introduction,
+Section numbering (1.1, 1.2, 1.3 etc)
+7. Figures and tables: figure and tables must be numbered sequentially in the
+chapter. For example: Figure 3.1. Research Design, Table 5.3 Performance
+Comparison. Figure 3.1 means first figure of chapter 3. Table 5.3 means third
+table of chapter 5. The figure caption must be placed below figure in center
+alignment, and table caption must be placed before table in center alignment.
+8. Equations: center-aligned, numbered sequentially (3.1), (3.2), etc, variables must
+be clearly defined after equation
+9. Citation and referencing: Follow IEEE style citation and referencing.
+10. Binding and printing: final submission should be tape bounded hard copy; the
+printing should be black color on white paper
+11. Language: Formal English language with third person passive voice
