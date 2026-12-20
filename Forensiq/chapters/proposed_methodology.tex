@@ -159,126 +159,100 @@ graphs in memory; a dedicated graph database is unnecessary at this scale and
 would split provenance across stores.
 
 \section{Case Management, Ingestion and Preservation}
-A case holds title, description, status, creation time, assigned investigators,
-evidence files, processing runs, findings and reports; investigators can
-create, update, reopen and archive cases, and cases define the access boundary
-for records, graphs and assistant responses. Uploads are validated for size,
-archive structure and expanded size; unsafe paths, links or unsupported
-archive features are rejected or skipped with a recorded reason. Each accepted
-file receives an evidence identifier and is stored unchanged; its SHA-256
-digest, size, type information and upload time are recorded and a processing
-job queued. Extracted text, normalized records and derived artefacts are stored
-separately from originals, so results can be checked against the byte-for-byte
-original and reprocessing does not endanger evidence. The digest detects change
-relative to intake; it does not establish provenance or truthfulness.
+A case is the access boundary. It holds investigators, evidence files,
+processing runs, findings and reports, and can be created, updated, reopened and
+archived. Uploads are checked for size, archive structure and unsafe paths. Each
+accepted file is stored unchanged with an evidence identifier, SHA-256 digest,
+size, type and upload time, then queued for processing. Derived results are kept
+apart from originals. The digest detects change; it does not prove truthfulness.
 
 \section{File Identification, Normalization and Extraction}
-Leading bytes and internal structure determine file type; extensions are only
-hints. A parser registry selects a parser emitting records with source locators
-(row, page, line or JSON path); malformed or unsupported files are recorded as
-warnings or failures, never discarded. Core support covers PDF, DOCX, TXT,
-CSV, JSON, XML, server and access logs, EML and supported message exports, and
-JPEG/PNG metadata; extended support adds location, calendar, contacts, audio
-and video metadata, and further message variants. Image support is metadata
-such as EXIF, not content; audio and video cover metadata and selected
-timestamps.
-
-Normalization maps output to a common record: record, case and evidence-file
-identifiers; record type; content and attributes; original timestamp exactly
-as found; normalized UTC time; zone found or assumed and flagged; source
-locator; extraction method; warnings; and provenance to the digest and stage.
-Entity extraction locates mentions of people, devices, accounts,
-organisations, locations and objects; event extraction locates communication,
-access, transactions, movement, meetings and statements. Regexes handle
-identifiers such as email addresses, serial numbers, IP addresses and account
-names; pretrained NLP handles free-text names and organisations. Every item
-keeps its record and locator. Extraction yields mentions, not identity.
+File type comes from leading bytes and internal structure; extensions are only
+hints. A parser registry selects a parser for each format and emits records with
+source locators. Malformed or unsupported files are recorded as warnings or
+failures, not discarded. Core formats are PDF, DOCX, TXT, CSV, JSON, XML, logs,
+EML and JPEG/PNG metadata; extended formats add location, calendar, contacts and
+media metadata. Normalized records share one structure: identifiers, type,
+content, original and UTC time with zone notes, locator, method, warnings and
+provenance. Regexes extract identifiers; pretrained NLP extracts names and
+organisations. Extraction yields mentions, not identity.
 
 \section{Entity Resolution and Relationship Identification}
-Resolution decides whether mentions or records describe the same entity:
-blocking keys (normalized names, shared identifiers, time--location proximity)
-generate candidate pairs; exact or normalized identifiers score strongly;
-fuzzy similarity handles spelling variation; shared attributes such as phone or
-device identifiers are compared; consistency within an activity period
-contributes context; and signals combine via Equation~\ref{eq:similarity}.
-High scores may be accepted, uncertain scores go to review, and low scores
-remain unmatched. Weights and thresholds are validated during evaluation;
-false merges and missed matches are expected limitations, uncertain candidates
-are never merged silently, and review decisions are recorded.
-
-Relationships derive only from supporting records: a person using a device, an
-account accessing a service, people communicating, a device linked to an
-account, an event at a location, or a record supporting or contradicting a
-statement. Co-occurrence or shared location alone is insufficient. Each
-relationship stores entities and direction, supporting records, method,
-confidence, conflicting records and review status.
+Blocking keys generate candidate pairs. Identifiers, fuzzy similarity, shared
+attributes and activity consistency are scored and combined with
+Equation~\ref{eq:similarity}. High scores are accepted, uncertain scores go to
+review, and low scores stay unmatched. Uncertain candidates are never merged
+silently, and review decisions are recorded. Relationships derive only from
+supporting records, such as a person using a device or an event at a location;
+co-occurrence alone is not enough. Each relationship stores direction,
+supporting and conflicting records, method, confidence and review status.
 
 \section{Evidence Graph and Timeline Reconstruction}
-Nodes are entities, events and findings; edges are relationships including
-\textit{uses}, \textit{owns}, \textit{communicated with}, \textit{accessed},
-\textit{located at}, \textit{participated in}, \textit{mentioned in},
-\textit{supported by} and \textit{contradicted by}. Directed edges represent
-directed relationships. The graph is filtered by entity type, relationship
-type, confidence and case scope; NetworkX provides neighbours and paths, React
-Flow displays it, and selecting a node or edge reveals its records and methods.
-
-The timeline keeps each event's original timestamp, UTC time and zone-handling
-notes. Missing zones are flagged assumptions, ambiguous timestamps are flagged,
-approximate witness times appear as ranges without asserting strict order
-inside the range, device location is shown as a device observation rather than
-the owner's location, and conflicting timestamps remain visible.
+The graph has entity, event and finding nodes and directed relationship edges,
+such as \textit{uses}, \textit{communicated with} and \textit{supported by}. It
+can be filtered by type, confidence and case, and NetworkX provides neighbours
+and paths. Selecting a node or edge shows its records. Timelines keep original
+timestamps, UTC time and zone notes. Missing zones, ambiguous times and
+approximate witness times are flagged or shown as ranges. Device location is a
+device observation, not the owner's location, and conflicts stay visible.
 
 \section{Analytical Engine and Machine Learning Approach}
-Rules express inspectable conditions: conflicting location observations for one
-person in a short interval, repeated account access, unusual event sequences,
-missing expected records, and inconsistencies between statements and machine
-records. Each rule has an identifier and version, and each finding lists its
-records. DBSCAN may group location points into frequently visited areas;
-Isolation Forest may score event or activity features. Both produce leads: a
-flagged event is unusual relative to the data, not evidence of wrongdoing.
-Rules, comparisons and timeline checks combine to report conflicts, missing
-records and open explanations without deciding which source is correct.
-
-The approach uses rules, pretrained NLP/embedding models and unsupervised
-fitting on case data; training a transformer or language model from scratch is
-not planned, and an entity-resolution classifier is optional given labelled
-pairs and a train/validation/test split. \emph{Using a pretrained model} applies
-someone else's model; \emph{fitting an unsupervised algorithm} runs DBSCAN or
-Isolation Forest without labels; \emph{supervised training} learns from labelled
-pairs; \emph{fine-tuning} is not planned. The system works without paid APIs and
-except for assistant responses remains usable without a local model.
+Rules have identifiers, versions and inspectable conditions, such as conflicting
+locations, repeated account access or missing expected records. Each finding
+lists its records. DBSCAN may group location points, and Isolation Forest may
+score activity features. Both give leads only: an unusual event is not evidence
+of wrongdoing. The system uses rules, pretrained NLP and embedding models, and
+unsupervised fitting on case data. Training a transformer from scratch is not
+planned; an entity-resolution classifier is optional if labelled pairs exist.
+The system works without paid APIs.
 
 \section{AI-Assisted Investigation, Verification and Audit}
-The assistant fixes case scope; selects from fixed read-only tools (search
-records, retrieve a record, inspect entities or relationships, retrieve
-timeline events, list contradictions or gaps); retrieves relevant records and
-semantic matches; assembles context only from retrieved evidence; generates a
-response separating observations from inferences and citing records; verifies
-citations; and returns it with uncertainty and limitations or states that
-evidence is insufficient. LangGraph is a candidate orchestrator. The model sees
-only tool results, cannot modify evidence, merge entities, approve findings or
-write to the database, and its statements are labelled AI-generated
-interpretations.
-
-Each factual claim is checked before display: the cited record must exist,
-belong to the case and have a valid locator; its content must support or relate
-to the claim; and the claim must be marked observation, inference or hypothesis.
-Unsupported citations are flagged or removed. Reports contain scope, sources
-and hashes, methods and versions, findings with supporting and conflicting
-evidence, limitations, unresolved questions and analysis runs; investigators
-can edit and approve reports, and approval is audited.
-
-Audit entries record uploads and hashes, processing events, analysis runs with
-model and configuration versions, decisions, assistant interactions and report
-generation; derived items link to their file, locator and stage. Audit records
-support review but cannot make tampering impossible.
+The assistant fixes case scope and uses fixed read-only tools for records,
+entities, relationships, timeline events and contradictions. It builds context
+only from retrieved evidence and cites records. It separates observations from
+inferences and states limitations or that evidence is insufficient. LangGraph
+is a candidate orchestrator. The model cannot modify evidence, merge entities or
+approve findings; its output is labelled AI-generated. Each claim is checked:
+the cited record must exist, belong to the case and support the claim. Reports
+and audit entries record sources, hashes, methods, versions, decisions and
+assistant interactions.
 
 \section{Technology Selection}
-The stack favours open-source, documented tools: React, TypeScript, Vite and
-React Flow; Python and FastAPI; PostgreSQL, pgvector and local filesystem
-storage; NetworkX; PyMuPDF, python-docx and Pandas; spaCy, pretrained models
-and scikit-learn; FFmpeg; LangGraph (candidate); and Pytest, Vitest and Docker
-Compose. A message broker, container orchestrator or graph database is omitted
+Table~\ref{tab:technology} lists the proposed technology stack.
+
+\begin{table}[H]
+  \caption{Technology selection for Forensiq.}
+  \label{tab:technology}
+  \begingroup\scriptsize\linespread{1.0}\selectfont
+  \setlength{\tabcolsep}{3pt}
+  \centering
+  \begin{tabular}{|p{2.3cm}|p{5.6cm}|p{5.8cm}|}
+    \hline
+    \textbf{Layer} & \textbf{Technology} & \textbf{Purpose} \\
+    \hline
+    Interface & React, TypeScript, Vite, React Flow &
+    Case workspace and interactive evidence graph \\
+    Backend & Python, FastAPI &
+    REST API, core modules and background workers \\
+    Storage & PostgreSQL, pgvector, local filesystem &
+    Case metadata, embeddings, originals and derived artefacts \\
+    Parsing and analysis & PyMuPDF, python-docx, Pandas, NetworkX &
+    Format parsing, normalization, graph building and paths \\
+    NLP and machine learning & spaCy, pretrained models, scikit-learn,
+    DBSCAN, Isolation Forest &
+    Extraction, embeddings, clustering and outlier scoring \\
+    Media & FFmpeg &
+    Audio and video metadata \\
+    Investigation assistant & LangGraph (candidate), local pretrained model &
+    Controlled read-only tool use and cited responses \\
+    Testing and deployment & Pytest, Vitest, Docker Compose &
+    Unit tests and local deployment without paid services \\
+    \hline
+  \end{tabular}
+  \endgroup
+\end{table}
+
+A message broker, container orchestrator or dedicated graph database is omitted
 as unnecessary at this scale.
 
 \section{Data Flow Diagrams}
