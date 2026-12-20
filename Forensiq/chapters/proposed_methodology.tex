@@ -4,22 +4,52 @@ architecture, modules, technology, data flow diagrams, data collection and
 testing.
 
 \section{Feasibility Study}
-Required techniques exist as open-source tools: parsing libraries, PostgreSQL
-with pgvector, NetworkX, scikit-learn (DBSCAN, Isolation Forest), and React,
-TypeScript and FastAPI. Risks are format-specific parsing and local
-language-model hardware, handled by staged format support and hardware-based
-model choice. Free tools on team laptops mean no paid hosting or APIs. All
-development and evaluation use fictional, clearly marked synthetic scenarios;
-no real data or devices are processed, and no legally binding conclusions are
-made. The interface follows existing tasks (create case, upload evidence,
-review results), and uncertain matches are reviewed. Work proceeds in
-milestones over roughly eight to nine months, core features first; the detailed
-schedule is kept separately.
+\subsection{Technical Feasibility}
+The project can be developed with commonly available open-source technologies.
+The frontend uses React, TypeScript and React Flow; the backend uses Python and
+FastAPI. PostgreSQL stores structured application and evidence metadata,
+pgvector may support semantic retrieval, and NetworkX supports in-memory graph
+analysis. Original and derived evidence files reside on the local filesystem
+behind a storage interface, so the storage can change later if required. The
+platform is a modular monolith with background workers, not separate
+microservices; this reduces deployment and integration overhead for a
+four-member team while keeping module boundaries. The team will first build a
+working end-to-end workflow with a limited set of reliable parsers rather than
+broad, untested format coverage. Remaining risks are format-specific parsing
+and local language-model hardware; staged format support and a small quantised
+model on team laptops handle both.
+
+\subsection{Economic Feasibility}
+The stack is based mainly on open-source software and local development
+environments. The project is designed not to depend on paid cloud hosting or
+paid language-model APIs, and compute-intensive work is limited to the team
+laptops available. Optional hosted services are not essential to the core
+demonstration or to the evaluation experiments.
+
+\subsection{Operational Feasibility}
+The intended users are investigators or analysts who organise and inspect
+evidence supplied to a case. The interface exposes evidence, relationships,
+timelines, findings and source references in one workspace, and follows
+familiar tasks (create a case, upload evidence, review results). Human review
+remains part of the workflow: uncertain entity matches are abstained and sent
+for review, AI-generated claims are labelled and verified, and the evidence
+behind each item is visible.
+
+\subsection{Legal and Ethical Feasibility}
+Only datasets whose terms permit the intended use would be selected, and
+public forensic datasets would be checked for licence and usage conditions.
+All development and evaluation use fictional, clearly marked synthetic
+scenarios; no real evidence is collected from individuals or external
+services, and no real devices are processed. Interface labels and reports
+distinguish observed records from inferred relationships and hypotheses.
+Forensiq does not determine guilt or legal responsibility and makes no legally
+binding conclusions.
 
 \section{Requirement Analysis}
 Requirements follow from Chapters~1 and~2; priority is core (C), extended (E)
 or optional (O).
 
+\subsection{Functional Requirements}
 \begingroup\footnotesize\linespread{1.0}\selectfont
 \begin{longtable}{|p{1.1cm}|p{9.6cm}|c|}
   \caption{Functional requirements of Forensiq.}
@@ -55,15 +85,33 @@ or optional (O).
 \end{longtable}
 \endgroup
 
-\textbf{Non-functional requirements.} Parsing and analysis run as background
-jobs. Cases are isolated; data from one case is never returned for another.
-Archives are checked for path traversal and excessive expansion; the assistant
-has no write access or unrestricted file or database access. Every derived
-item traces to a file and locator. Modules are separately testable, and unit
-tests cover parsing, normalization, scoring and verification. The system runs
-locally via Docker Compose without paid services, records failure reasons and
-allows retries. Graph and timeline views are readable without specialist
-training and show the evidence behind each item.
+\subsection{Non-Functional Requirements}
+The system shall meet these quality requirements:
+\begin{itemize}
+  \item \textbf{Traceability.} Derived records, relationships and findings link
+  to their source evidence and derivation information. Every derived item
+  traces to a file and locator.
+  \item \textbf{Integrity.} Original uploaded evidence remains unchanged within
+  the application; SHA-256 hashes support later change detection.
+  \item \textbf{Reliability.} A failure to parse one file does not prevent
+  unrelated files in the same case from being processed; failure reasons are
+  recorded and jobs can be retried.
+  \item \textbf{Usability.} The workspace provides understandable case,
+  evidence, graph, timeline and report views, and each view shows the evidence
+  behind an item without specialist training.
+  \item \textbf{Reproducibility.} Each analysis run records the relevant
+  parser, model, rule and configuration versions, and the random seed where a
+  seed applies.
+  \item \textbf{Security.} Case data and evidence access are restricted to
+  authorized users; cases are isolated from each other; uploaded files and
+  archives are validated before processing; the assistant has no write access
+  or unrestricted file or database access.
+  \item \textbf{Maintainability.} The backend uses modular components and
+  explicit interfaces that support testing and team integration; modules are
+  separately testable, and unit tests cover parsing, normalization, scoring and
+  verification.
+\end{itemize}
+The system runs locally via Docker Compose without paid services.
 
 \section{Development Methodology}
 Development is incremental and modular: requirements, design, module

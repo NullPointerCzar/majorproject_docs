@@ -27,7 +27,7 @@ Verified during this build (December 2026):
 - [x] No fabricated results, accuracy percentages, statistics or claims that the system is
       already implemented.
 - [x] No Gantt chart, invented dates or project calendar (Chapter 5 placeholder only).
-- [x] All 28 BibTeX entries cited; every citation key resolves; reference metadata verified
+- [x] All 29 BibTeX entries cited; every citation key resolves; reference metadata verified
       via OpenAlex/DOI records or live pages (see `REFERENCE_VERIFICATION.md`).
 - [x] Evaluation metrics (test pass rate, processing success rate, precision, recall, F1,
       citation validity, unsupported claim rate, processing time) included with definitions

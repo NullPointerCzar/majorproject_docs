@@ -10,7 +10,7 @@ specific experimental results are attributed to any source.
 
 ## Summary
 
-- 28 entries in `ref.bib`; all are cited and all 28 appear in the `.bbl`.
+- 29 entries in `ref.bib`; all are cited and all 29 appear in the `.bbl`.
 - No fabricated authors, DOIs, venues or findings were introduced.
 - All DOI metadata below was retrieved successfully except where flagged.
 
@@ -27,6 +27,7 @@ specific experimental results are attributed to any source.
 | `horsman2021dataset` | Horsman, Lyle — *Dataset construction challenges for digital forensics*, FSI:DI 38:301264, 2021 | DOI `10.1016/j.fsidi.2021.301264`; authors/year/journal/volume/pages verified | Verified. Note: prompt listed "Lyle and Horsman (2021)"; published author order is Horsman then Lyle |
 | `horsman2024template` | Horsman — *A template for creating and sharing ground truth data in digital forensics*, J Forensic Sci 69(4):1456–1466, 2024 | DOI `10.1111/1556-4029.15524`; all fields verified | Verified |
 | `binette2022almost` | Binette, Steorts — *(Almost) all of entity resolution*, Science Advances 8(12):eabi8021, 2022 | DOI `10.1126/sciadv.abi8021`; all fields verified | Verified |
+| `diesner2015impact` | Diesner, Evans, Kim — *Impact of Entity Disambiguation Errors on Social Network Properties*, ICWSM 9(1):81–90, 2015 | DOI `10.1609/icwsm.v9i1.14630`; authors/title/venue/volume/pages verified | Verified |
 | `christen2012data` | Christen — *Data Matching*, Springer, 2012 | DOI `10.1007/978-3-642-31164-2`; title/authors/year verified | Verified (book) |
 | `papadakis2020blocking` | Papadakis, Skoutas, Thanos, Palpanas — *Blocking and Filtering Techniques for Entity Resolution: A Survey*, ACM CSUR 53(2):1–42, 2020 | DOI `10.1145/3377455`; all fields verified | Verified |
 | `kaplan2022practical` | Kaplan, Betancourt, Steorts — *A Practical Approach to Proper Inference with Linked Data*, The American Statistician 76(4):384–393, 2022 | DOI `10.1080/00031305.2022.2041482`; all fields verified | Verified |

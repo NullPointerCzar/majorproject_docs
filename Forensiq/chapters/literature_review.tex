@@ -1,66 +1,148 @@
 \chapter{Literature Review}
-This chapter reviews related work, underlying theory and the resulting gap.
+This chapter reviews related work, the theory behind the proposed techniques
+and the resulting research gap.
 
 \section{Related Work}
-\textbf{Process, integrity and datasets.} NIST guidance \citep{kent2006guide},
-textbooks \citep{casey2011digital} and K\"ohn et al.'s process model
-\citep{kohn2013integrated} structure investigation from collection to reporting.
-Chain of custody and integrity remain central \citep{shah2017protecting}: a
-SHA-256 digest shows a file is unchanged, not that its origin is truthful. NIST
-CFTT defines tool test methods \citep{nistcftt}; dataset construction is
-difficult \citep{horsman2021dataset}, motivating ground-truth templates
-\citep{horsman2024template} and isolated stores.
 
-\textbf{Correlation, extraction and resolution.} Most tools handle one source.
-Nor, Abuhmida and Llewellyn automate user-entity correlation across
-investigations \citep{nor2023improving}. NER locates persons and organisations
-\citep{li2022survey}; resolution decides identity \citep{binette2022almost},
-with blocking \citep{papadakis2020blocking} and propagating linkage error
-\citep{christen2012data,kaplan2022practical}. Forensiq combines identifiers,
-fuzzy strings and attributes and routes uncertain candidates to review.
+\subsection{Digital Evidence Handling and Integrity}
+Digital forensics follows documented phases from preservation to reporting
+\citep{kent2006guide,casey2011digital}, and integrated process models combine
+these phases into one investigation workflow \citep{kohn2013integrated}.
+Integrity and chain of custody remain central \citep{shah2017protecting}: a
+SHA-256 digest shows that a file is unchanged, not that its origin is truthful.
+NIST CFTT defines test methods for forensic tools \citep{nistcftt}, so tool
+outputs can be checked against stated requirements instead of assumed correct.
 
-\textbf{Graphs, timelines, anomalies and AI.} NetworkX supports in-memory graph
-analysis \citep{hagberg2008exploring}; DF-graph applies explainable graph
-analysis to communication data \citep{lee2025dfgraph}. Co-occurrence is not a
-relationship, so supported edges cite records, method and confidence. Timeline
-reconstruction orders events \citep{hargreaves2012automated}, but timestamps
-vary in format, zone and accuracy \citep{breitinger2025sok}, requiring explicit
-uncertainty. Automated log analysis spans parsing, anomaly detection and
-diagnosis \citep{he2021survey}; DBSCAN groups dense points and marks outliers as
-noise \citep{ester1996density}, while Isolation Forest scores observations
-isolated quickly by random partitions \citep{liu2008isolation}. Both indicate
-unusualness only, so Forensiq presents them as leads. RAG retrieves material
-before generation \citep{lewis2020retrieval,gao2023retrieval}; language models
-assist investigators within limits \citep{wickramasekara2025exploring}, so
-Forensiq uses read-only tools, verifies citations and permits abstention.
+\subsection{Entity Resolution}
+Entity resolution identifies records that refer to the same real-world entity
+across one or more sources. It is difficult because records may lack unique
+identifiers and may contain variations, missing attributes, typographical
+errors or conflicting values. Binette and Steorts review deterministic,
+probabilistic, supervised and Bayesian approaches, and stress that uncertainty
+matters when linked records feed later analysis \citep{binette2022almost};
+Christen gives the classic foundations of data matching
+\citep{christen2012data}. Blocking and filtering reduce the number of
+candidate pairs \citep{papadakis2020blocking}, and linkage error propagates
+into later inferences \citep{kaplan2022practical}. Nor, Abuhmida and Llewellyn
+automate user-entity correlation across investigations \citep{nor2023improving}.
+Entity extraction is a separate step: named entity recognition locates
+mentions of persons, organisations and locations in text
+\citep{li2022survey}, including drone flight logs
+\citep{silalahi2023transformer}, but it does not decide identity. Forensiq
+will begin with deterministic comparisons of exact and normalised identifiers,
+then add similarity-based and attribute-based comparisons; a score ranks
+candidate pairs but is not treated as proof of identity, and a supervised
+classifier is considered only if labelled data and resources support it.
 
-\textbf{Existing systems.} MapleTrace documents an end-to-end public workflow in
-an MIT-licensed repository (Table~\ref{tab:comparison}) \citep{mapletrace2026};
-I-IDFIF proposes six layers, eighteen
-modules and MECIR, scoring links with provenance and interval timestamps, but
-reports no results \citep{gorwade2026iidfif}; DF-graph targets communication
-graphs \citep{lee2025dfgraph}.
+\subsection{Effect of Entity-Resolution Errors on Networks}
+Diesner, Evans and Kim studied how entity-disambiguation errors affect
+social-network properties in controlled experiments. Their results show that
+merging or splitting entity references can change network structure and the
+interpretations derived from it \citep{diesner2015impact}. This work is
+relevant because an evidence graph is also built from records and entity
+references: a false merge can join records of different entities and add
+spurious links, while a missed match can leave related records disconnected
+and hide a relationship supported by several sources. The cited study targets
+social-network properties, so Forensiq does not assume that the size or
+direction of those effects transfers to forensic investigations; instead, its
+synthetic evaluation measures entity and relationship extraction, citation
+validity and processing time against ground truth (Chapter~4), and reports
+false merges and missed matches as expected limitations.
+
+\subsection{Uncertainty and Downstream Analysis}
+When the uncertainty of a match is ignored, a later task may treat a
+tentative link as a confirmed identity; Binette and Steorts discuss these
+statistical and uncertainty-related challenges \citep{binette2022almost}, and
+linked data used in inference carries linkage error with it
+\citep{kaplan2022practical}. Forensiq therefore keeps uncertain matches
+distinguishable from accepted matches: a candidate is accepted, rejected, or
+abstained and sent for human review. The two thresholds that bound these
+decisions are set and evaluated with the prepared data rather than assumed
+universally valid. Uncertain candidates are never merged silently, review
+decisions are recorded, and every graph edge and finding keeps its
+derivation and supporting records.
+
+\subsection{Digital-Forensic Dataset Construction}
+Horsman and Lyle describe dataset construction for digital forensics and
+distinguish tool-evaluation, action and scenario-based datasets; the purpose,
+content and documentation of a dataset must be clear for its evaluation
+results to be meaningful \citep{horsman2021dataset}. Horsman later proposes a
+template for creating and sharing ground-truth data and stresses documenting
+how ground truth is generated and validated \citep{horsman2024template}. NIST
+CFReDS provides documented simulated datasets for tool testing and training
+\citep{nistcfreds}; such resources can help test parsers, but they may not
+carry the identity-level or finding-level labels that entity-resolution and
+finding evaluation need. For this reason Forensiq uses a separate synthetic
+generator with an isolated ground-truth store (Section~3.13), and CFReDS was
+examined only as background, not as project input.
+
+\subsection{Graph, Timeline and Analytical Techniques}
+NetworkX supports in-memory graph analysis \citep{hagberg2008exploring}, and
+DF-graph applies explainable graph analysis to communication data
+\citep{lee2025dfgraph}. Co-occurrence alone is not a relationship, so
+supported edges cite records, method and confidence. Timeline reconstruction
+orders events on a common axis \citep{hargreaves2012automated}, but timestamps
+vary in format, zone and accuracy \citep{breitinger2025sok}, which requires
+explicit uncertainty. Automated log analysis spans parsing, anomaly detection
+and diagnosis \citep{he2021survey}; DBSCAN groups dense points and marks
+outliers as noise \citep{ester1996density}, and Isolation Forest scores
+observations that random partitions isolate quickly \citep{liu2008isolation}.
+Both indicate unusualness only, so Forensiq presents them as leads. Sentence
+embeddings place similar meaning close together \citep{reimers2019sentence},
+and retrieval-augmented generation grounds output in retrieved material
+\citep{lewis2020retrieval}; surveys note that unsupported statements are
+reduced but not removed \citep{gao2023retrieval}. Language models can support
+investigators within limits \citep{wickramasekara2025exploring}, so Forensiq
+uses read-only tools, verifies citations and permits abstention.
+
+\subsection{Multi-Source Investigation Frameworks}
+Multi-source investigation systems commonly combine evidence ingestion,
+parsing, normalisation, correlation, graph representation and analytical
+support. MapleTrace documents an end-to-end public workflow in an
+MIT-licensed repository (Table~\ref{tab:comparison})
+\citep{mapletrace2026}. The supplied I-IDFIF manuscript proposes six layers,
+eighteen modules and MECIR, with provenance-scored links and interval
+timestamps, but reports no experimental results; it is treated as a
+proposal-level source \citep{gorwade2026iidfif}. DF-graph targets
+communication graphs only \citep{lee2025dfgraph}. This broad overlap means
+Forensiq claims no novelty for general modules such as evidence preservation,
+entity resolution, graph analysis or AI assistance; its contribution is an
+independent integrated implementation and a systematic synthetic evaluation.
 
 \begin{table}[H]
-  \caption{Positioning of related systems. `Documented' means described in the
-  cited source; it does not imply independent validation.}
+  \caption{Comparison of related work with Forensiq.}
   \label{tab:comparison}
   \begingroup\scriptsize\linespread{1.0}\selectfont
   \setlength{\tabcolsep}{2.5pt}
   \centering
-  \begin{tabular}{|p{1.7cm}|p{4.9cm}|p{7.1cm}|}
+  \begin{tabular}{|p{2.8cm}|p{4.6cm}|p{6.3cm}|}
     \hline
-    \textbf{System} & \textbf{Documented scope} &
-    \textbf{Implementation and validation status} \\
+    \textbf{Related work} & \textbf{Focus} &
+    \textbf{Implementation, validation and gap} \\
     \hline
+    Entity-resolution reviews
+    \citep{christen2012data,binette2022almost} &
+    Matching methods, blocking, uncertainty in linked records &
+    Reviewed methods; no forensic evidence workflow, graph, timeline or
+    provenance \\
+    Nor et al. \citep{nor2023improving} &
+    Automatic user-entity correlation across investigations &
+    Correlation method; no integrated evidence-analysis platform \\
+    Diesner et al. \citep{diesner2015impact} &
+    Effect of entity-resolution errors on network properties &
+    Controlled experiments on social networks; not a forensic tool \\
+    Dataset construction
+    \citep{horsman2021dataset,horsman2024template} &
+    Scenario, action and tool-evaluation datasets; ground-truth template &
+    Guidance and template; no analysis system or implementation \\
+    DF-graph \citep{lee2025dfgraph} &
+    Explainable communication-graph analysis &
+    Peer-reviewed prototype; communication data only \\
     MapleTrace \citep{mapletrace2026} &
     Intake, parsing, merges, graph, timeline, ML leads, rules, gaps, cited AI,
     audit &
     MIT repository, one demo case and tests; not peer-reviewed; no ground-truth
     metrics reported \\
-    DF-graph \citep{lee2025dfgraph} &
-    Explainable communication-graph analysis &
-    Peer-reviewed prototype; communication data only \\
     I-IDFIF \citep{gorwade2026iidfif} &
     Provenance, interval timestamps, MECIR, cited assistant, protocol &
     Design only; no results; preprint; peer review unverified \\
@@ -73,41 +155,123 @@ graphs \citep{lee2025dfgraph}.
   \endgroup
 \end{table}
 
-Table~\ref{tab:comparison} shows the gap: MapleTrace already documents every
-planned functional area, but no peer-reviewed ground-truth evaluation is
-reported; DF-graph covers communication data only and I-IDFIF reports no results.
-Forensiq claims no new capability, only an independent implementation and
-systematic synthetic evaluation (Chapter~4).
+Table~\ref{tab:comparison} places Forensiq against the works in
+Section~2.1. `Documented' in the table means that the cited source describes the
+item; it does not mean that the item is independently validated.
+The table shows the gap: theory works and dataset guidance provide components
+and evaluation practice but no integrated system; MapleTrace already documents
+every planned functional area, but no peer-reviewed ground-truth evaluation is
+reported; DF-graph covers communication data only and I-IDFIF reports no
+results. Forensiq claims no new capability, only an independent implementation
+and systematic synthetic evaluation (Chapter~4).
 
 \section{Related Theory}
-\textbf{Integrity and parsing.} SHA-256 maps input to a 256-bit digest; small
-changes alter it and collisions are infeasible. Forensiq hashes uploads to
-detect later change, not to prove origin. File type is identified from content,
-not extension; parsers emit locators, and malformed files are logged.
 
-\textbf{Extraction and resolution.} NER labels spans as person, organisation or
-location, including drone flight logs
-\citep{li2022survey,silalahi2023transformer}. For records $A$ and $B$,
+\subsection{Evidence Integrity and Parsing}
+SHA-256 maps input to a 256-bit digest; small changes alter it and collisions
+are infeasible. Forensiq hashes uploads to detect later change, not to prove
+origin. File type is identified from content and structure, not from the
+extension; each parser emits records with source locators, and malformed or
+unsupported files are recorded as warnings or failures instead of being
+discarded.
+
+\subsection{Information Extraction}
+Named entity recognition labels spans as person, organisation or location,
+including in domain text such as flight logs
+\citep{li2022survey,silalahi2023transformer}. Regexes handle structured
+identifiers such as email addresses, serial numbers, IP addresses and account
+names, while pretrained models handle free-text names. Every mention keeps
+its record and locator. Extraction yields mentions, not identity.
+
+\subsection{Entity Resolution}
+Let $R = \{r_1, r_2, \ldots, r_n\}$ be records extracted from different
+evidence sources. For a pair of records $A$ and $B$, a comparison model
+combines attribute similarities:
 \begin{equation}
-  S(A,B) = w_1 s_{\text{name}} + w_2 s_{\text{identifier}} +
-           w_3 s_{\text{attributes}} + w_4 s_{\text{context}},
+  S(A,B) = \sum_{k=1}^{m} w_k s_k(A,B),
+  \qquad \sum_{k=1}^{m} w_k = 1,
   \label{eq:similarity}
 \end{equation}
-where exact identifiers score one, fuzzy measures handle variation, weights are
-non-negative and scores indicate plausibility, never proof. Precision, recall
-and F1 are defined in Chapter~4.
+where $s_k$ is the comparison score for an attribute such as a name,
+identifier, phone number, device identifier or shared context, and $w_k$ is
+its non-negative weight. The score is a candidate-matching signal and not a
+probability unless it has been calibrated as one. A two-threshold decision
+policy uses $t_L$ and $t_H$: a score at or above $t_H$ may be accepted, a
+score at or below $t_L$ is rejected, and a score between the thresholds is
+abstained and sent for human review. The weights and thresholds are selected
+by validation and reported as experimental settings; precision, recall and
+F1-score are defined in Chapter~4.
 
-\textbf{Graphs, time, embeddings and provenance.} A graph $G=(V,E)$ carries
-labels, times, confidence and source references, and NetworkX analyses it in
-memory \citep{hagberg2008exploring}. Timestamps are normalized to UTC while
-original values, assumed zones and uncertainty remain; approximate windows are not strictly ordered. DBSCAN
-\citep{ester1996density} and Isolation Forest \citep{liu2008isolation} produce
-leads only; rules state explicit conditions. Sentence embeddings place similar meaning close together
-\citep{reimers2019sentence}; RAG grounds generation in retrieved records \citep{lewis2020retrieval}, reducing but not eliminating
-unsupported statements \citep{gao2023retrieval}, so Forensiq verifies citations.
-Provenance links each derived item to its file, hash, locator and stage,
-supporting review without guaranteeing against tampering.
+\subsection{False Merges and Missed Matches}
+A false merge occurs when records that belong to different real-world
+entities are treated as one entity. A missed match occurs when records that
+belong to the same entity are left unlinked. These two error types can change
+entity clusters, graph nodes, graph edges and findings derived from the
+graph, so they are named and counted consistently in evaluation. Uncertain
+candidates are never merged silently, and review decisions are recorded.
 
-\textbf{Research gap.} These works provide mature components, but no
-peer-reviewed, ground-truth evaluation of an independently implemented
-integrated system was located.
+\subsection{Evidence Graphs and Provenance}
+An evidence graph represents entities, events, evidence records and their
+relationships as nodes and edges: $G=(V,E)$ carries labels, times,
+confidence and source references, and NetworkX analyses it in memory
+\citep{hagberg2008exploring}. Each relationship stores its source evidence,
+derivation method, uncertainty and review status. Provenance links each
+derived item to its file, hash, locator and stage, giving a chain from a
+finding to its supporting or conflicting record and from that record to the
+original evidence file and source location. Provenance supports review but
+does not guarantee against tampering.
+
+\subsection{Temporal Reasoning}
+Timestamps are normalised to UTC while the original value, any assumed zone
+and its uncertainty remain visible. Approximate witness times are kept as
+ranges and are not strictly ordered inside the range, device observations are
+labelled as device time rather than owner position
+\citep{hargreaves2012automated,breitinger2025sok}, and conflicting timestamps
+remain visible rather than being resolved silently.
+
+\subsection{Unsupervised and Pretrained Models}
+Forensiq uses three model categories. Each category has a defined role, and
+none replaces deterministic parsing and rules.
+
+\subsubsection*{Rule-Based Checks}
+Rules state explicit, inspectable conditions, such as conflicting location
+observations in a short interval or missing expected records. Each rule has an
+identifier and version, and each finding lists the records that support it.
+Rule output is deterministic and repeatable.
+
+\subsubsection*{Unsupervised Learning}
+DBSCAN \citep{ester1996density} groups location points into frequently visited
+areas, and Isolation Forest \citep{liu2008isolation} scores event and activity
+features that random partitions isolate quickly. Both algorithms are fitted on
+case data without labels. Each algorithm produces leads only: an anomaly score
+shows that an item is unusual relative to the data, not that it is unlawful.
+The parameters used are recorded with the analysis run.
+
+\subsubsection*{Pretrained Models}
+Named entity recognition for free-text names and organisations uses a
+pretrained model \citep{li2022survey,silalahi2023transformer}. Sentence
+embeddings place similar meaning close together and support semantic retrieval
+\citep{reimers2019sentence}. Retrieval-augmented generation grounds response
+text in retrieved records \citep{lewis2020retrieval}, and it reduces but does
+not remove unsupported statements \citep{gao2023retrieval}; Forensiq therefore
+verifies each citation before display. The assistant uses read-only tools and
+can state that the evidence is insufficient. The model name, version and
+quantisation settings are recorded for reproducibility.
+
+\subsubsection*{Scope Limits}
+Training a transformer or language model from scratch is not planned, and
+fine-tuning is not planned. A supervised entity-resolution classifier is
+optional and is considered only if labelled pairs and a train, validation and
+test split are available.
+
+\section{Research Gap}
+Prior work shows that entity-resolution errors can change network structure
+and downstream interpretation \citep{diesner2015impact}, and digital-forensic
+research stresses well-documented datasets and defensible ground truth
+\citep{horsman2021dataset,horsman2024template}. These works also provide
+mature components for parsing, extraction, graph analysis, timelines and
+grounded retrieval. However, no peer-reviewed, ground-truth evaluation of an
+independently implemented integrated system was located. Forensiq addresses
+this gap with a traceable platform for heterogeneous evidence and a systematic
+synthetic evaluation against isolated ground truth, while claiming no novelty
+for individual modules.

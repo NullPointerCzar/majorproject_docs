@@ -20,7 +20,7 @@ Forensiq/
   CHECKLIST.md                     <- verified items + open student/supervisor actions
   main.tex                         <- preamble, front matter, \input chapters, bibliography
   titlepage.tex                    <- cover page (student names/rolls are placeholders)
-  ref.bib                          <- 28 verified entries, keys authorYYYYkeyword
+  ref.bib                          <- 29 verified entries, keys authorYYYYkeyword
   chapters/
     introduction.tex               <- Ch1
     literature_review.tex          <- Ch2 (2.1 Related Work, 2.2 Related Theory, 2.3 Summary)

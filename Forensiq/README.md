@@ -31,7 +31,7 @@ latexmk -xelatex main.tex
 Forensiq/
 ├── main.tex                          # preamble, front matter, chapter includes, bibliography
 ├── titlepage.tex                     # cover page (student names/roll numbers are placeholders)
-├── ref.bib                           # 28 BibTeX entries (all cited in text)
+├── ref.bib                           # 29 BibTeX entries (all cited in text)
 ├── chapters/
 │   ├── introduction.tex              # Ch 1 Introduction
 │   ├── literature_review.tex         # Ch 2 Literature Review (Related Work, Related Theory, Summary)
