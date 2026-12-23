@@ -1,90 +1,105 @@
 % Figure: Overall System Architecture of Forensiq (editable TikZ, black and white)
 \begin{figure}[p]
   \centering
-  \resizebox{0.90\textwidth}{!}{%
+  \resizebox{0.94\textwidth}{!}{%
+  \begingroup
+  \hyphenpenalty=10000\exhyphenpenalty=10000
   \begin{tikzpicture}[
-      font=\scriptsize,
+      font=\footnotesize,
       >=Stealth,
       comp/.style={draw, thick, rounded corners=3pt, align=center,
-                   inner sep=4pt},
+                   inner sep=4pt, fill=white, text width=12.4cm},
       arr/.style={-{Latex[length=2mm]}, thick},
       bi/.style={{Latex[length=2mm]}-{Latex[length=2mm]}, thick},
-      lbl/.style={font=\tiny, align=left, fill=white, inner sep=1.5pt}
+      lbl/.style={font=\scriptsize, align=center, fill=white, inner sep=1.5pt}
     ]
 
     % ---- Investigator interface ----
-    \node[comp, text width=12.2cm, fill=black!8] (IF) at (0,0)
+    \node[comp, minimum height=1.9cm] (IF) at (0,0)
       {\textbf{Investigator Interface} (React, TypeScript, Vite)\\
-       Case dashboard $\cdot$ case creation and management $\cdot$ evidence upload and browser $\cdot$
-       graph explorer (React Flow) $\cdot$ timeline explorer $\cdot$ investigation assistant $\cdot$
-       findings and reports $\cdot$ audit history};
+       Case dashboard $\cdot$ case creation and management $\cdot$ evidence upload and browser\\
+       Graph explorer (React Flow) $\cdot$ timeline explorer $\cdot$ investigation assistant\\
+       Findings and reports $\cdot$ audit history};
 
     % ---- Backend application ----
-    \node[comp, text width=12.2cm, fill=black!4] (BE) at (0,-2.4)
+    \node[comp, minimum height=1.6cm, below=0.7cm of IF] (BE)
       {\textbf{Backend Application} (Python, FastAPI, REST API)\\
-       Authentication and case access control $\cdot$ request validation $\cdot$ case management $\cdot$
-       evidence registration $\cdot$ job orchestration $\cdot$ module coordination $\cdot$ result retrieval};
+       Authentication and case access control $\cdot$ request validation $\cdot$ case management\\
+       Evidence registration $\cdot$ job orchestration\\
+       Module coordination $\cdot$ result retrieval};
 
     % ---- Background workers + core processing modules ----
-    \node[comp, text width=2.9cm, minimum height=2.0cm] (WR) at (-4.7,-5.5)
+    \node[comp, text width=3.5cm, minimum height=3.3cm, anchor=north] (WR)
+      at ([xshift=-4.46cm,yshift=-0.7cm]BE.south)
       {\textbf{Background Workers}\\
        Job creation and status\\
        Staged processing\\
-       Independent per-file jobs\\
-       Failure handling, retry};
+       Independent file jobs\\
+       Failure handling\\
+       and retry};
 
-    \node[comp, text width=7.9cm, minimum height=2.0cm] (CP) at (2.15,-5.5)
+    \node[comp, text width=7.1cm, minimum height=3.3cm, anchor=north] (CP)
+      at ([xshift=2.65cm,yshift=-0.7cm]BE.south)
       {\textbf{Core Processing and Intelligence Modules}\\
-       Evidence ingestion and preservation $\cdot$ file identification and parsing $\cdot$
-       evidence normalization $\cdot$ entity and event extraction $\cdot$ entity resolution $\cdot$
-       relationship identification};
+       Evidence ingestion and preservation\\
+       File identification and parsing\\
+       Evidence normalization $\cdot$ Entity extraction\\
+       Entity resolution\\
+       Relationship identification};
 
     % ---- Investigation and analysis modules ----
-    \node[comp, text width=12.2cm] (AN) at (0,-8.4)
+    \node[comp, minimum height=1.6cm, anchor=north] (AN)
+      at ([xshift=4.46cm,yshift=-1.0cm]WR.south)
       {\textbf{Investigation and Analysis Modules}\\
-       Evidence graph construction $\cdot$ timeline reconstruction $\cdot$ rule-based analysis $\cdot$
-       machine-learning analysis (DBSCAN, Isolation Forest) $\cdot$ contradiction and evidence-gap identification};
+       Evidence graph construction $\cdot$ timeline reconstruction $\cdot$ rule-based analysis\\
+       Machine-learning analysis (DBSCAN, Isolation Forest)\\
+       Contradiction and gap identification};
 
     % ---- AI investigation and reporting ----
-    \node[comp, text width=12.2cm] (AI) at (0,-10.7)
+    \node[comp, minimum height=1.6cm, below=0.7cm of AN] (AI)
       {\textbf{AI Investigation and Reporting}\\
-       Controlled read-only evidence tools $\cdot$ semantic retrieval $\cdot$ evidence-grounded question answering $\cdot$
-       citation verification $\cdot$ report generation};
+       Controlled read-only evidence tools $\cdot$ semantic retrieval\\
+       Evidence-grounded question answering $\cdot$ citation verification\\
+       Report generation};
 
     % ---- Data and persistence ----
-    \node[comp, text width=12.2cm, fill=black!8] (DB) at (0,-13.5)
+    \node[comp, minimum height=1.9cm, below=0.7cm of AI] (DB)
       {\textbf{Data and Persistence Layer}\\
-       PostgreSQL (persistent source of truth) $\cdot$ pgvector (vector index) $\cdot$
-       original and derived evidence storage (local filesystem behind a storage abstraction) $\cdot$
-       audit and analysis run records $\cdot$ NetworkX (in-memory graph analysis)};
+       PostgreSQL (persistent source of truth) $\cdot$ pgvector (vector index)\\
+       Audit and analysis run records\\
+       Original and derived evidence storage\\
+       (local filesystem behind a storage abstraction)\\
+       NetworkX (in-memory graph analysis)};
 
     % ---- Vertical flows ----
     \draw[bi] (IF.south) -- node[lbl, right]{REST API (JSON)} (BE.north);
 
-    \draw[arr] ([xshift=-4.7cm]BE.south) -- node[lbl, right]{enqueue job / job status}
-      (WR.north);
-    \draw[bi] ([xshift=2.15cm]BE.south) -- node[lbl, right]{invoke module / results}
-      (CP.north);
+    \draw[arr] ([xshift=-4.46cm]BE.south) --
+      node[lbl, right]{enqueue job / job status} (WR.north);
+    \draw[bi] ([xshift=2.65cm]BE.south) --
+      node[lbl, right]{invoke module / results} (CP.north);
 
-    \draw[arr] (CP.south) -- node[lbl, right]{normalized records, entities, relationships}
-      ([xshift=2.15cm]AN.north);
-    \draw[arr] ([xshift=2.15cm]AN.south) -- node[lbl, right]{evidence graph, timeline, findings}
-      ([xshift=2.15cm]AI.north);
-    \draw[bi] (AI.south) -- node[lbl, right]{persist results / retrieve evidence}
-      (DB.north);
+    \draw[arr] (WR.east) -- node[lbl, above, fill=none]{run queued\\stage} (CP.west);
 
-    \draw[arr] (WR.east) -- node[lbl, above]{run queued stage} (CP.west);
+    \draw[arr] (CP.south) --
+      node[lbl, right, fill=none]{normalized records,\\entities, relationships}
+      ([xshift=2.65cm]AN.north);
+    \draw[arr] (AN.south) --
+      node[lbl, right]{evidence graph, timeline, findings} (AI.north);
+    \draw[bi] (AI.south) --
+      node[lbl, right]{persist results / retrieve evidence} (DB.north);
 
-    % ---- Backend to persistence (right margin) ----
-    \draw[bi] (BE.east) -- ++(0.45,0) |-
-      node[lbl, pos=0.72, rotate=90, anchor=south]{data access: cases, records, vectors, evidence, audit}
-      (DB.east);
+    % ---- Backend to persistence ----
+    \draw[bi] (BE.east) -- ++(0.8,0) |- (DB.east);
+    \node[lbl, rotate=90, anchor=north] at (7.1,-8.3)
+      {Data access: cases, records, vectors, evidence, audit};
 
     % ---- Annotation ----
-    \node[font=\tiny, align=center, anchor=north] at (0,-14.55)
+    \node[font=\scriptsize, align=center, anchor=north] at ([yshift=-0.5cm]DB.south)
       {Modular monolithic backend with background workers (not microservices).\\
        Original evidence is stored unchanged and separately from derived records.};
   \end{tikzpicture}
+  \endgroup
   }
   \caption{Overall System Architecture}
   \label{fig:architecture}

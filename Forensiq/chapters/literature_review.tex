@@ -112,46 +112,58 @@ independent integrated implementation and a systematic synthetic evaluation.
 \begin{table}[H]
   \caption{Comparison of related work with Forensiq.}
   \label{tab:comparison}
-  \begingroup\scriptsize\linespread{1.0}\selectfont
-  \setlength{\tabcolsep}{2.5pt}
   \centering
-  \begin{tabular}{|p{2.8cm}|p{4.6cm}|p{6.3cm}|}
+  \begingroup
+  \footnotesize\linespread{1.15}\selectfont
+  \renewcommand{\arraystretch}{1.28}
+  \setlength{\tabcolsep}{5pt}
+  \hyphenpenalty=10000\exhyphenpenalty=10000
+  \begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash\hsize=0.68\hsize}X
+      |>{\raggedright\arraybackslash\hsize=0.80\hsize}X
+      |>{\raggedright\arraybackslash\hsize=1.52\hsize}X|}
     \hline
     \textbf{Related work} & \textbf{Focus} &
     \textbf{Implementation, validation and gap} \\
     \hline
     Entity-resolution reviews
-    \citep{christen2012data,binette2022almost} &
+    \mbox{\citep{binette2022almost,christen2012data}} &
     Matching methods, blocking, uncertainty in linked records &
     Reviewed methods; no forensic evidence workflow, graph, timeline or
     provenance \\
-    Nor et al. \citep{nor2023improving} &
-    Automatic user-entity correlation across investigations &
+    \hline
+    Nor et~al.~\citep{nor2023improving} &
+    Automatic user--entity correlation across investigations &
     Correlation method; no integrated evidence-analysis platform \\
-    Diesner et al. \citep{diesner2015impact} &
+    \hline
+    Diesner et~al.~\citep{diesner2015impact} &
     Effect of entity-resolution errors on network properties &
     Controlled experiments on social networks; not a forensic tool \\
+    \hline
     Dataset construction
-    \citep{horsman2021dataset,horsman2024template} &
+    \mbox{\citep{horsman2021dataset,horsman2024template}} &
     Scenario, action and tool-evaluation datasets; ground-truth template &
     Guidance and template; no analysis system or implementation \\
-    DF-graph \citep{lee2025dfgraph} &
+    \hline
+    DF-graph~\citep{lee2025dfgraph} &
     Explainable communication-graph analysis &
     Peer-reviewed prototype; communication data only \\
-    MapleTrace \citep{mapletrace2026} &
+    \hline
+    MapleTrace~\citep{mapletrace2026} &
     Intake, parsing, merges, graph, timeline, ML leads, rules, gaps, cited AI,
     audit &
     MIT repository, one demo case and tests; not peer-reviewed; no ground-truth
     metrics reported \\
-    I-IDFIF \citep{gorwade2026iidfif} &
+    \hline
+    I-IDFIF~\citep{gorwade2026iidfif} &
     Provenance, interval timestamps, MECIR, cited assistant, protocol &
     Design only; no results; preprint; peer review unverified \\
-    Forensiq (proposed) &
+    \hline
+    \textbf{Forensiq (proposed)} &
     Integrated scope above plus case and report workflow &
     Implementation planned (Chapter~3); synthetic evaluation planned
     (Chapter~4) \\
     \hline
-  \end{tabular}
+  \end{tabularx}
   \endgroup
 \end{table}
 

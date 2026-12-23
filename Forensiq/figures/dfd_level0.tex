@@ -1,43 +1,50 @@
 % Figure: DFD Level 0 (Context Diagram) for Forensiq (editable TikZ, black and white)
 \begin{figure}[H]
   \centering
-  \resizebox{0.95\textwidth}{!}{%
+  \resizebox{\textwidth}{!}{%
+  \begingroup
+  \hyphenpenalty=10000\exhyphenpenalty=10000
   \begin{tikzpicture}[
-      font=\scriptsize,
+      font=\small,
       >=Stealth,
-      entity/.style={draw, thick, rectangle, minimum width=2.6cm, minimum height=1.1cm,
+      entity/.style={draw, thick, rectangle, minimum width=2.8cm, minimum height=1.2cm,
                      align=center, inner sep=4pt},
-      proc/.style={draw, thick, circle, minimum size=2.8cm, align=center, inner sep=3pt},
+      proc/.style={draw, thick, circle, minimum size=2.9cm, align=center, inner sep=3pt},
       arr/.style={-{Latex[length=2mm]}, thick},
-      lbl/.style={font=\tiny, align=center, inner sep=2pt, fill=white}
+      lbl/.style={font=\scriptsize, align=center, inner sep=2pt}
     ]
 
-    \node[entity] (INV) at (-6.4,0) {\textbf{Investigator}};
+    \node[entity] (INV) at (-6.0,0) {\textbf{Investigator}};
     \node[proc]   (F)   at (0,0)    {\textbf{0}\\Forensiq};
-    \node[entity] (GEN) at (0,4.4)  {\textbf{Synthetic Evidence}\\Generator};
-    \node[entity] (GTE) at (6.2,2.2) {\textbf{Ground-Truth}\\Evaluator};
+    \node[entity] (GEN) at (0,4.2)  {\textbf{Synthetic Evidence}\\Generator};
+    \node[entity] (GTE) at (5.9,2.2) {\textbf{Ground-Truth}\\Evaluator};
 
     % Investigator -> Forensiq
-    \draw[arr] ([yshift=3mm]INV.east) -- node[lbl, above, pos=0.5]{case information, evidence files,\\ investigation queries, review decisions}
+    \draw[arr] ([yshift=3mm]INV.east) --
+      node[lbl, above, pos=0.5]{case information,\\evidence files,\\investigation queries,\\review decisions}
       ([yshift=3mm]F.west);
     % Forensiq -> Investigator
-    \draw[arr] ([yshift=-3mm]F.west) -- node[lbl, below, pos=0.5]{processing status, results, relationships,\\ timeline, reports, AI responses}
+    \draw[arr] ([yshift=-3mm]F.west) --
+      node[lbl, below, pos=0.5]{processing status,\\results, relationships,\\timeline, reports,\\AI responses}
       ([yshift=-3mm]INV.east);
 
     % Generator -> Forensiq
     \draw[arr] (GEN.south) -- node[lbl, right]{generated synthetic\\ evidence files} (F.north);
 
     % Generator -> Ground-Truth Evaluator (bypasses Forensiq)
-    \draw[arr] (GEN.north) -- (0,5.5) -- (6.2,5.5) -- (GTE.north);
-    \node[lbl, above] at (3.1,5.5) {ground-truth reference data};
+    \draw[arr] (GEN.north) -- (0,5.4) -- (5.9,5.4) -- (GTE.north);
+    \node[lbl, above] at (2.95,5.4) {ground-truth reference data};
 
     % Forensiq -> Ground-Truth Evaluator
-    \draw[arr] (F.east) -- node[lbl, below, pos=0.45]{extracted entities, relationships,\\ findings, evaluation outputs} (GTE.west);
+    \draw[arr] (F.east) -- (GTE.west);
+    \node[lbl] at (3.8,-0.15)
+      {extracted entities,\\relationships, findings,\\evaluation outputs};
 
     % Note on separation
-    \node[draw, dashed, font=\tiny, align=center, inner sep=3pt] at (4.6,-2.0)
+    \node[draw, dashed, font=\scriptsize, align=center, inner sep=3pt] at (4.5,-2.0)
       {Ground truth never enters\\ Forensiq's operational pipeline};
   \end{tikzpicture}
+  \endgroup
   }
   \caption{DFD Level 0: Context Diagram}
   \label{fig:dfd0}

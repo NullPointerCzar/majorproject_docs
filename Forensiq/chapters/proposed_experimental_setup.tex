@@ -33,20 +33,32 @@ Metrics are computed against ground truth except processing time.
 \begin{table}[H]
   \caption{Proposed evaluation metrics.}
   \label{tab:metrics}
-  \small
   \centering
-  \begin{tabular}{|p{2.9cm}|p{3.6cm}|p{5.4cm}|}
+  \begingroup
+  \footnotesize\linespread{1.15}\selectfont
+  \renewcommand{\arraystretch}{1.25}
+  \setlength{\tabcolsep}{5pt}
+  \hyphenpenalty=10000\exhyphenpenalty=10000
+  \begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash\hsize=0.73\hsize}X
+      |>{\raggedright\arraybackslash\hsize=0.91\hsize}X
+      |>{\raggedright\arraybackslash\hsize=1.36\hsize}X|}
     \hline
     \textbf{Area} & \textbf{Metric} & \textbf{Purpose} \\
     \hline
     Functional testing & Test pass rate & Percentage of functional cases passed. \\
+    \hline
     Evidence processing & Processing success rate & Percentage of supported files processed successfully. \\
+    \hline
     Extraction & Precision, recall, F1-score & Agreement of entities and relationships with ground truth. \\
+    \hline
     AI assistance & Citation validity & Citations point to existing records with valid locators. \\
+    \hline
     AI assistance & Unsupported claim rate & Factual claims not supported by retrieved evidence. \\
+    \hline
     Performance & Processing time & Time to process files and analysis tasks. \\
     \hline
-  \end{tabular}
+  \end{tabularx}
+  \endgroup
 \end{table}
 
 Pass rate and success rate are:
@@ -87,25 +99,39 @@ defined in ground truth before each run.
 \begin{table}[H]
   \caption{Proposed synthetic test scenarios and the subsystems they test.}
   \label{tab:scenarios}
-  \small
   \centering
-  \begingroup\footnotesize\linespread{1.0}\selectfont
-  \begin{tabular}{|c|p{6.4cm}|p{4.7cm}|}
+  \begingroup
+  \footnotesize\linespread{1.15}\selectfont
+  \renewcommand{\arraystretch}{1.25}
+  \setlength{\tabcolsep}{5pt}
+  \hyphenpenalty=10000\exhyphenpenalty=10000
+  \begin{tabularx}{\textwidth}{|>{\centering\arraybackslash}p{1.0cm}
+      |>{\raggedright\arraybackslash\hsize=1.15\hsize}X
+      |>{\raggedright\arraybackslash\hsize=0.85\hsize}X|}
     \hline
     \textbf{No.} & \textbf{Scenario} & \textbf{Subsystem tested} \\
     \hline
     1 & Records containing consistent identifiers & Ingestion, parsing, normalization, extraction \\
+    \hline
     2 & Different entities with similar names & Entity extraction, entity resolution, review queue \\
+    \hline
     3 & Records with missing identifiers & Entity resolution, uncertainty representation \\
+    \hline
     4 & Records with conflicting attributes & Entity resolution, contradiction analysis \\
+    \hline
     5 & Multiple sources describing the same event & Event extraction, relationship identification, timeline \\
+    \hline
     6 & Inconsistent timestamps and time zones & Normalization, timeline reconstruction \\
+    \hline
     7 & Conflicting witness statements and machine records & Rule-based analysis, contradiction detection \\
+    \hline
     8 & Incomplete evidence with expected records missing & Evidence-gap identification \\
+    \hline
     9 & Multiple events involving shared devices or accounts & Evidence graph, relationship identification \\
+    \hline
     10 & Malformed or unsupported file formats & Ingestion validation, parser error handling, audit records \\
     \hline
-  \end{tabular}
+  \end{tabularx}
   \endgroup
 \end{table}
 
