@@ -2,76 +2,76 @@
 \pagenumbering{arabic}
 
 \section{Background}
-Digital activity leaves evidence in many forms: documents, messages, logs,
-location exports, images and statements, each with its own format and notion
-of time \citep{kent2006guide,casey2011digital}. Investigation follows documented
-phases from preservation to reporting \citep{kent2006guide,kohn2013integrated};
-integrity relies on cryptographic hashes at intake
-\citep{shah2017protecting}, and every finding must trace to its source record.
-The same person may appear as a name, email address, username and numeric
-identifier, timestamps differ in format, zone and reliability, and sources may
-describe one event differently, forcing manual cross-checking.
+Every digital activity leaves some sort of footprint (documentation, communications, log files, graphics, statements, locations, etc.) with varying degrees of time sensitivity.
+documentation, communication, log files, locations, graphics and statements,
+which have different formats and perceptions of time
+\citep{kent2006guide,casey2011digital}. The process is followed by
+well-defined steps that start from preservation to reporting
+\citep{kent2006guide,kohn2013integrated}; integrity is ensured by use of
+cryptographic hash values during intake \citep{shah2017protecting}, while
+Every piece of evidence should be connected back to the original document.
+A person may be referred to with their name, username, e-mail address, telephone number etc.
+username and number, and different formats of timestamps and time zones
+zones.
 
-Relevant techniques exist individually: entity resolution decides whether
-mentions denote the same entity \citep{binette2022almost,christen2012data};
-graphs expose links as an explorable structure; and timeline reconstruction
-places events on a common axis
-\citep{hargreaves2012automated,breitinger2025sok}. Language models ease
-interaction but can assert unsupported claims, so recent work constrains them
-to retrieved material and controlled tools
-\citep{lewis2020retrieval,wickramasekara2025exploring}. Forensiq integrates
-evidence handling, extraction, correlation, graph and timeline exploration,
-analysis and grounded AI assistance with provenance and audit.
+Entity resolution: whether the names in the document refer to the same entities \citep{binette2022almost,christen2012data}.
+the entities mentioned refer to one entity \citep{binette2022almost,christen2012data};
+relation extraction: under the hood, some systems expose a graph API where you can run queries to explore relationships; and
+places the events on a common timeline
+\citep{hargreaves2012automated,breitinger2025sok}. The language model allows interacting with the system,
+(some research has explored ways to limit its generation to evidence-based assertions, restricting the unproven statements it produces)
+to the information gathered and tools \citep{lewis2020retrieval,wickramasekara2025exploring}.
+Evidence ingestion, storage, organisation, manipulation, correlation, interactive exploration on graphs and timelines, analysis and AI supporting features via Forensiq
+assisted with provenance and audit.
 
 \section{Problem Statements}
-The project addresses:
+The following project considerations exist:
 \begin{enumerate}[noitemsep]
-  \item \textbf{Dispersed evidence} across heterogeneous formats and tools.
-  \item \textbf{Manual correlation} of names, identifiers, timestamps and
-  locations.
-  \item \textbf{Inconsistent identifiers}, where one entity appears differently
-  and different entities share attributes.
-  \item \textbf{No common representation} for querying and linking records.
-  \item \textbf{Implicit relationships}: co-occurrence is not proof.
-  \item \textbf{Uncertain time} from differing formats, zones, clocks and
-  approximate statements.
-  \item \textbf{Hidden inconsistencies}: contradictions, unusual patterns and
-  missing records at volume.
-  \item \textbf{Unreliable AI explanations} unchecked against cited evidence.
-  \item \textbf{Weak provenance} from derived information to its source.
+\item \textbf{Scattered fragments} in different media and technologies.
+\item \textbf{Manual linking} of names, identifiers, timestamps and
+locations.
+\item \textbf{Inconsistent identifiers}, where the person may be
+Identified with different identifiers and different people have same identifiers.
+identifiers.
+\item \textbf{No consistent representation} for query and linkage of
+information.
+\item \textbf{Implicit relationships}: co-existence does not imply
+relations.
+\item \textbf{Inconsistencies of time} due to differences in
+format, time zone, clock, and estimation.
+\item \textbf{Invisible inconsistencies} like contradictions, anomalies
+and missing data.
+\item \textbf{AI output inconsistent with} references not verified.
+\item Traceability or \textbf{provenance problems} from secondary data to primary sources.
+sources.
 \end{enumerate}
 
 \section{Aim and Objectives}
-\textbf{Aim.} To design and develop an AI-assisted platform that processes,
-correlates and analyses multi-source digital evidence through extraction,
-entity resolution, relationship identification, graph exploration and
-evidence-grounded investigation.
+\textbf{Objective}. The aim is to develop an AI-enabled system which will process,
+integrating evidence from various sources using evidence extraction techniques,
+entity resolution, relationship analysis, graph exploration and evidence-based
+investigation.
 
 \textbf{Objectives.} The specific objectives are:
 \begin{enumerate}[noitemsep]
-  \item To design and develop a web-based platform for processing and
-  correlating multi-source digital evidence.
-  \item To implement evidence ingestion, preservation, extraction and
-  normalization for supported formats.
-  \item To develop entity and event extraction, entity resolution and
-  relationship identification across sources.
-  \item To implement an interactive evidence graph, timeline reconstruction and
-  analysis for relationships, inconsistencies and evidence gaps.
-  \item To integrate an AI-assisted interface producing evidence-grounded
-  responses with source references and uncertainty indications.
-  \item To evaluate functionality, accuracy, reliability and performance using
-  controlled synthetic investigation scenarios.
+\item Development of web-based system for digital evidence data integration and linking across various data formats
+\item Integrating functionalities to ingest evidence, normalise evidence and store it without modifications, evidence preservation, data extraction and normalisation across different data formats.
+\item to identify and extract entities and events, resolve entities across data sources and create links between them.
+\item Provide an interactive evidence graph and a timeline incorporating the results of the evidence and evidence gaps.
+\item AR interface for initiating actions using the digital evidence along with appropriate citation and confidence metric.
+\item Comprehensive testing through simulated investigations.
 \end{enumerate}
 
 \section{Scope}
-Forensiq covers case management; archive-validated upload and registration of
-unchanged originals with SHA-256 hashes; identification, parsing, extraction
-and normalization; entity and event extraction, entity resolution with review,
-and evidence-supported relationships; an interactive evidence graph; timeline
-reconstruction and analysis including contradictions and evidence gaps;
-controlled AI-assisted investigation with verified citations; reporting; and
-audit and traceability.
+Forensiq offers case management; uploading and registering unchanged
+to validate archived files using SHA-256; to extract entities and events from different sources
+event identification, extraction and normalization; entity resolution along
+with review; evidence-supported relationship extraction; interactive
+evidence graph; timeline generation highlighting gaps and contradictions in evidence
+evidence examined; controlled investigation using AI and citations;
+reporting; and audit and traceability.
 
-Excluded are device acquisition, security bypass, disk imaging, DNA analysis,
-statement authentication and legally binding conclusions; Forensiq does not
-determine guilt, and media analysis and format support are staged (Chapter~3).
+Device acquisition, security circumvention, DNA
+examination, authentication of statements, and legal determination of
+Determining someone’s guilt; and - Media analysis and support for various file formats
+Some of the functionalities like media analysis and varied format support will be added in future (Chapter 3).
