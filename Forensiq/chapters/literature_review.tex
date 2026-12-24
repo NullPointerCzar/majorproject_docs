@@ -99,9 +99,7 @@ verification and abstention.
 \subsection{Multi-Source Investigation Frameworks}
 Multi-source investigation tools usually have evidence intake,
 parsing, normalization, correlation, graph construction and analysis
-features. The process that MapleTrace offers is a full-fledged public one
-for a code base under the MIT license (Table~\ref{tab:comparison})
-\citep{mapletrace2026}. Paper devoted to I-IDFIF framework mentions
+features. Paper devoted to I-IDFIF framework mentions
 six layers, eighteen modules, MECIR that uses links that have their
 provenance score and time stamps in intervals, but it does not include any
 empirical study, therefore it can be taken as the proposal-based
@@ -151,12 +149,6 @@ evaluation.
     Explainable communication-graph analysis &
     Peer-reviewed prototype; communication data only \\
     \hline
-    MapleTrace~\citep{mapletrace2026} &
-    Intake, parsing, merges, graph, timeline, ML leads, rules, gaps, cited AI,
-    audit &
-    MIT repository, one demo case and tests; not peer-reviewed; no ground-truth
-    metrics reported \\
-    \hline
     I-IDFIF~\citep{gorwade2026iidfif} &
     Provenance, interval timestamps, MECIR, cited assistant, protocol &
     Design only; no results; preprint; peer review unverified \\
@@ -175,9 +167,7 @@ in Table~\ref{tab:comparison}. "Documented" in Table~\ref{tab:comparison}
 means that the item is documented in the referenced literature. It does not mean 
 the item validation by any way. From Table~\ref{tab:comparison} it is easy to see
 what the gap is: theoretical analysis and the dataset allow getting components
-and their evaluation, not the single tool; MapleTrace has all documentation
-for all intended features, but no peer-reviewed ground truth evaluation 
-exists for this approach; DF-graph considers only communication traces, and 
+and their evaluation, not the single tool; DF-graph considers only communication traces, and 
 no results exist for I-IDFIF case. Forensiq brings nothing new except
 the independent implementation and systematic evaluation (Chapter~4).
 
