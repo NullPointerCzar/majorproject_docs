@@ -99,25 +99,15 @@ or optional (O).
 \subsection{Non-Functional Requirements}
 The system shall meet these quality requirements:
 \begin{itemize}
-  \item \textbf{Traceability.} Derived records, relationships and findings link
-  to their source evidence and derivation information. Every derived item
-  trace to a file and locator.
-  \item \textbf{Integrity.} Original uploaded evidence remains unchanged also uses SHA-256 hashes which helps in detecting change in the evidence.
-  \item \textbf{Reliability.} A failure to scan one file doesn't prevent
-  unrelated files in the same case from being performed. Failure reasons are
-  recorded and jobs can be retried.
-  \item \textbf{Usability.} The workspace offers understandable case, proof, graph and timeline, particularly for report views such that each view shows the indication behind an item without specialist training.
+  \item \textbf{Traceability.} The derived record, relationship, and conclusion have links to their respective source documents and derivation notes. The derived record always traces back to its respective file and locator.
+  \item \textbf{Integrity.} Unaltered original evidence that is uploaded will also be using SHA-256 hashing, and this is useful in detecting any changes in the evidence.
+  \item \textbf{Reliability.} The inability to scan one file does not stop other files from being processed. Reasons for the failure are noted down and processes can be restarted.
+  \item \textbf{Usability.} There is case, evidence, graph, and timeline in the workspace especially in reports that provide an understanding of what each case represents without requiring specialized knowledge
   \item \textbf{Reproducibility.} Each analysis run records the relevant
   parser, model, rule and configuration versions, and the random seed where a
   seed applies.
-  \item \textbf{Security.} Case data and evidence access are restricted to
-  authorized users; cases are isolated from each other; uploaded files and
-  archives are validated before processing; the assistant has no write access
-  or unrestricted file or database access.
-  \item \textbf{Maintainability.} The backend use modular components and
-  explicit interfaces that support testing and team integration; modules are
-  separately testable, and unit tests cover parsing, normalization, scoring and
-  verification.
+  \item \textbf{Security.} Access to case information and evidence is restricted to authorized persons only; the case information is kept separate from one another; files uploaded are verified before processing; and the assistant has no write access or unrestricted file/database access.
+  \item \textbf{Maintainability.} Backend architecture has modular structure and clear interfaces,which make testing and teamwork easier; modules are independently tested, and tests include such aspects as parsing, normalization, scoring and validation.
 \end{itemize}
 
 \section{Development Methodology}
@@ -144,38 +134,31 @@ Archive extraction, parsing, embedding, and analysis happen in queued jobs, with
 A case can be defined by its access boundary, the boundaries of evidence that can be marked in cases, including investigators, files, processing runs, outcomes, and reports. By doing so, one can create, update, open, and archive cases. Every file that is uploaded goes through a series of checks on its size, archive structure, and whether the path is safe. The system save each approved file in original state, marking it with a evidence identifier, SHA-256 digest, size, type, and upload time, and queues it for processing. In essence , the digest alerts you to any changes but does not authenticate the truth of the file.
 
 \section{File Identification, Normalization and Extraction}
-File types originate from their leading bytes and internal structure; extensions only indicate the format. The parser registry determines the correct parser for every format and produces records with source locators. Malformed or unsupported files trigger warnings or system failures instead of being discarded.
+File types are determined by their leading bytes and internal structure; extensions only indicate the format. A registry of parsers locates the appropriate parser for each format and produces records with source locators. Files that are malformed or unsupported trigger warnings or system failures instead of being discarded.
 
-In the core formats, one can find PDF, DOCX, TXT, CSV, JSON, XML, logs, and EML, as well as JPEG or PNG metadata. Extended formats include location, calendar, contacts, and media metadata. All normalized records comply with a single structure: identifier, type, content, original and UTC time with zone notation, locator, method, warnings, and provenance.
+The core formats include PDF, DOCX, TXT, CSV, JSON, XML, and logs.EML, as well as JPEG or PNG metadata. Extended formats include location, calendar, contacts, and media metadata. All normalized records comply with a single structure:
+Identifier, type, content, original and UTC time with zone notation, locator, method,
+warnings, and provenance.
 
-Identifiers are extracted through regex patterns, while pretrained NLP models take care of name and organization extraction. The extraction process identifies mentions rather than establishing identity.
+The identifiers are extracted through the use of regex patterns, while the pretrained NLP models take care of name and organization extraction. The process of extraction involves recognizing mentions rather than establishing identity.
 
 \section{Entity Resolution and Relationship Identification}
-Blocking keys generate candidate pairs. Identifiers, fuzzy similarity, shared
-attributes and activity consistency are scored and combined with
-Equation~\ref{eq:similarity}. High scores are accepted, uncertain scores go to review, and low scores stay unmatched. Uncertain candidates are never merged silently, and review decisions are recorded. Relationships derives only from supporting records, such as a person using a device or event at a location; co-occurrence alone is not enough. Each relationship stores direction, supporting and conflicting records, method, confidence and review status.
+Blocked keys produce candidate pairs. Identifiers, fuzzy similarity, common properties, and consistent activity receive scores and are integrated into Equation~\ref{eq:similarity}. High scores get accepted; medium scores get sent to review, while low scores stay unmatched. A candidate with a medium score will never automatically be matched but will go under review, and a record of the review decision is made. The relationships can only arise from supporting records such as a person using a device or an event happening at a location, and never simply by co-occurring.
 
 \section{Evidence Graph and Timeline Reconstruction}
-The graph has entity, event and finding nodes and directed relationship edges,
-such as \textit{uses}, \textit{communicated with} and \textit{supported by}. It
-can be filterd by type, confidence and case, and NetworkX provides neighbours
-and paths. Selecting a node or edge shows its records. Timelines keeps original
-timestamps, UTC time and zone notes. Missing zones, ambiguous times and
-approximate witness times are flagged or shown as ranges. Device location is a
-device observation, not the owner's location, and conflicts also stay visible.
+The graph consists of entity, event, and discovery nodes and has directed relationships between the nodes, such as "uses," "communicated with," and "supported by." It is possible to use filters by type, confidence, and case, and NetworkX also allows neighbors and paths. Selecting a node or an edge will display its record.
+The timeline includes original timestamp, UTC time, and information about time zone. No time zone information, ambiguous times, and approximated witness times are displayed as ranges.
+A device location is the location of the device and not the person who owns it.
 
 \section{Analytical Engine and Machine Learning Approach}
-Rules have identifiers, versions and inspectable conditions, such as conflicting
-locations, repeated account access or missing expected records. Each finding
-lists its records. DBSCAN may be used to group location points, and Isolation Forest may
-score activity features. Both give leads only: an unusual event is not evidence
-of wrongdoing. The system uses rules, pretrained NLP and embedding models, and
-unsupervised fitting on case data. Training a transformer from scratch is not
-planned and an entity-resolution classifier is also optional if labelled pairs exist.
-The system works without paid APIs.
+There is an identifier for each rule, there are versions, and there are inspectable conditions, including conflicts in location, multiple accesses to the account, and missing expected records. Each detection includes its records. DBSCAN can be used to group location points, and Isolation Forest can score activity features. Neither creates anything but leads; anomalous activities are not, in and of themselves, proof of misconduct. The method uses rules, pretrained NLP and embedding models, and unsupervised fitting on case data. There are no plans to train a transformer model from scratch; an entity resolution classifier can be included if labeled pairs are available. The method does not use any paid APIs.
 
 \section{AI-Assisted Investigation, Verification and Audit}
-The assistant makes adjustments in the scope of the case to utilize fixed read-only tools to deal with records, entities, relationships, timeline events, and contradictions. It models the context from the retrieved evidence and cites such records. It also knows the difference between observations and inferences and notes when the evidence is scant. LangGraph serves as an advisor. Changes to evidence, merging entities, or findings' approval are not permitted. Its output is labeled as AI-generated. Each claim gets verifed in the following settings: existence and link of cited record with the case under scrutiny and support of the claim. Reports and audit logs, of course, garner information regarding sources, hashes, methods, versions, decisions, and interactions with the assistant.
+The assistant makes modifications on the scope of the case so that the fixed read-only tools can be used to work on the records, entities, relationships,
+timeline events, and inconsistencies. The context modeling of the evidence and citing the records are done by the assistant. It also knows about observations
+and inferences, and the lack of evidence is noted. LangGraph becomes the consultant for the project.
+Evidence changes, entity merges, and approval of findings will not be accepted. The assistant’s output will be considered as AI-generated.Each claim will be verified in the following environments: presence and connection of the cited record to the case being investigated and support of the claim.
+Information relating to the source, hash, technique, version, decisions, and interactions with the assistant will be obtained from the reports and audit logs.
 
 \section{Technology Selection}
 Table~\ref{tab:technology} lists the proposed technology stack.
@@ -228,17 +211,14 @@ A message broker, container orchestrator or dedicated graph database is omitted
 as unnecessary at this scale.
 
 \section{Data Flow Diagrams}
-Figure~\ref{fig:dfd0} is the context diagram. The Investigator supplies case
-information, evidence files, queries and review decisions and receives status,
-results, relationships, timeline information, reports and answers. The
-Synthetic Evidence Generator supplies generated files to Forensiq and sends
-ground truth directly to the Ground-Truth Evaluator, which also receives
-extracted entities, relationships, findings and evaluation outputs from
-Forensiq; ground truth never enters Forensiq.
 
 \input{figures/dfd_level0}
 
-Figure~\ref{fig:dfd1} decompose process 0 into eight processes and seven data stores. Process 2.0 stores originals in D3 and metadata in D2; process 3.0 reads originals and writes normalized records to D2. Process 4.0 writes entities and candidates to D4, supporting process 5.0 and graph construction; process 6.0 derive timelines, anomalies and findings into D5; process 7.0 retrieves evidence, including semantic search via D7, and sends verified answers to reporting; process 8.0 writes reports and audit records to D6.
+Figure~\ref{fig:dfd0} is the context diagram. The Investigator provides case information, evidence files, queries, and reviews and gets status, responses, relationships, timeline information, reports, and answers.
+The Synthetic Evidence Generator provides generated files to Forensiq and provides ground truth to Ground-Truth Evaluator, which gets extracted entities, relationships, findings, and evaluation from Forensiq.
+Ground truth never goes to Forensiq.
+
+
 
 \begin{figure}[H]
   \centering
@@ -247,15 +227,14 @@ Figure~\ref{fig:dfd1} decompose process 0 into eight processes and seven data st
   \label{fig:dfd1}
 \end{figure}
 
-\section{Data Collection}
-Synthetic evidence is used exclusively, As real evidence is unavailable to an
-undergraduate team, this also raises privacy issues and lacks reference answers, whereas
-synthetic scenarios allow controlled content, deliberate conflicts and
-repeatable tests. NIST CFReDS \citep{nistcfreds} was examined only as
-background, not as input. Results show behaviour under controlled conditions.
-It cannot establish real-world forensic validity.
+Figure~\ref{fig:dfd1} breaks down process 0 into eight processes and seven data stores. Process 2.0 writes originals into D3 and metadata into D2; process 3.0 reads originals and writes normalized records into D2. Process 4.0 writes entities and candidates into D4, facilitating process 5.0 and graph building; process 6.0 generates timelines, anomalies and findings into D5; process 7.0 reads evidence, including semantic search from D7, and sends verified answers for reporting; process 8.0 writes reports and audits into D6.
 
-A separate generator defines fictional people, devices, accounts, organisations, locations and events, exporting CSV, JSON, server and access logs, EML, TXT, PDF, DOCX, location exports, calendar records, image metadata and, where feasible, selected media metadata; all names, accounts and numbers are fictional. A separate groundtruth store record true identities, correct assignments, events, relationships, timeline, expected findings and the evidence-to-ground-truth mapping; it is read only by evaluation. Scenarios vary in completeness, missing identifiers, similar names, conflicting attributes, duplicate records, timestamp formats and zones, incomplete sequences, conflicting statements and uncertain relationships. Each scenario directory holds metadata, evidence, ground truth, expected outputs, generator version, seed and validation results, so fixing the seed regenerate the same files.
+\section{Data Collection}
+The use of only synthetic evidence is considered since real evidence is not available to the undergraduate team, and this poses an issue with regard to privacy and no references can be found. NIST CFReDS \citep{nistcfreds} was examined only as
+background, not as input. Results show behaviour under controlled conditions as
+it cannot establish real-world forensic validity.
+
+Fictional people, devices, accounts, organizations, places, and events are produced by another generator, which produces CSV, JSON, server and access logs, EML, TXT, PDF, DOCX, location data, calendar data, image metadata and, when possible, selected media metadata; all names, accounts, and numbers are fictional. Another ground truth store contains true identities, true assignments, events, relations, timeline, expected results, and the mapping from evidence to ground truth; it is accessible only during evaluation. Scenarios differ in completeness, missing identifiers, similar names, contradictory attribute values, duplicate entries, time stamp formats and time zones, incomplete sequences, contradicting statements, and ambiguous relations. Every scenario folder contains metadata, evidence, ground truth, expected results, generator version, seed, and validation results, so that using the same seed regenerates the same files.
 Figure~\ref{fig:datacollection} shows the workflow.
 
 \begin{figure}[H]
@@ -266,4 +245,8 @@ Figure~\ref{fig:datacollection} shows the workflow.
 \end{figure}
 
 \section{Model Testing}
-Unit tests are covering parsers, normalization, similarity scoring and citation checks. Uploads is covered to stored data and graph edges by integration tests. And Complete situations are, in practice, being cover from case creation by end-to-end tests to report generation, using Pytest and Vitest. Chapter~4 defines evaluation metrics and component-level evaluation of AI reliability and traceability.
+The unit tests are covering parsers, normalization, similarity scores, and citations.
+The uploads are covered to stored data and graph edges by integration tests. And Com22
+plete scenarios are, in fact, covered from scenario creation by end-to-end tests to
+report generation, using Pytest and Vitest. Chapter~4 explains the evaluation metrics
+and component-level evaluation of AI reliability and traceability.
