@@ -3,29 +3,30 @@ This chapter defines the environment, data, testing, metrics, scenarios and
 limitations. No evaluation has been carried out yet.
 
 \section{Experimental Environment}
-Development and testing use team laptops with a multi-core CPU, at least
-8\,GB RAM and enough disk for synthetic evidence and local model files. Exact
-configurations are recorded with performance results; no GPU is assumed, and a
-CPU-run model is small and quantised, with its name and settings reported. The
-runtime includes PostgreSQL with pgvector,
-Python/FastAPI and the selected parsing, NLP and ML libraries, Node.js with
-Vite, FFmpeg and Docker Compose.
+Development and experiments are conducted on team laptops equipped with 
+multi-core processor, at least 8\,GB of RAM and enough disk space to store the 
+generated data and models locally. All setups are recorded, as well as their 
+performance results, no GPU is utilized, whereas the CPU model is small and 
+quantized, its name and setup are recorded as well. The setup includes PostgreSQL 
+with pgvector, Python/FastAPI and selected libraries for parsing, NLP and ML, 
+Node.js with Vite, FFmpeg and Docker Compose.
 
 \section{Evaluation Dataset}
-Evaluation uses the controlled scenarios of Section~3.13, each generated from a
-fixed definition and seed, uploaded through the normal interface and processed
-by the standard pipeline. Ground truth is read only by the evaluation script
-after Forensiq produces its outputs.
+Evaluations will be carried out using the controlled scenarios described in
+Section~3.13, created using a fixed set of definitions and seeds and submitted
+using the normal process. The ground truth will be obtained only by the
+evaluation tool after Forensiq generates its results.
 
 \section{Functional Testing}
-Unit tests cover individual functions, integration tests module interactions
-and end-to-end tests complete scenarios from case creation to report
-generation. Tested areas are case management and access; upload and archive
-validation; SHA-256 generation; parsing of each format and malformed files;
-normalization and warnings; entity and event extraction; entity resolution and
-review; relationships with evidence links; graph construction; timeline
-uncertainty; rule-based, clustering and anomaly analysis; AI tool restrictions,
-citation verification and abstention; reports; and audit records.
+Unit testing is done for individual function, integration testing for module
+interaction and end-to-end testing covers everything from case creation to
+report generation. Areas covered during the test include case management and
+access; validation of upload and archive; SHA-256 generation; parsing of
+each file format and invalid files; normalization and warnings; entity and
+event extraction; entity resolution and review; relationships with evidence
+links; graph generation; timeline uncertainty; rule based, clustering and
+anomaly detection; AI tool limitations, citation verification and abstinence;
+and reports.
 
 \section{Evaluation Metrics}
 Metrics are computed against ground truth except processing time.
@@ -61,43 +62,42 @@ Metrics are computed against ground truth except processing time.
   \endgroup
 \end{table}
 
-Pass rate and success rate are:
+Pass rate and success rate:
 \begin{equation}
-  \text{Pass Rate} =
-  \frac{\text{Passed Cases}}{\text{All Cases}} \times 100 ,
-  \qquad
-  \text{Success Rate} =
-  \frac{\text{Processed Files}}{\text{Supported Files}} \times 100 .
+  \begin{array}{rl@{}crl@{}l}
+    \multicolumn{3}{l}{ \textbf{Pass rate} =
+    \frac{\text{Passed cases}}{\text{All cases}} \times 100 , }
+   &
+    \multicolumn{2}{l}{\textbf{Success rate} =
+    \frac{\text{Processed files}}{\text{Supported files}} \times 100 . }
+  \end{array}
   \label{eq:passrate}
 \end{equation}
-Extraction uses
+Extraction measures are as follows:
 \begin{equation}
-  \text{Precision} = \frac{TP}{TP+FP}, \qquad
-  \text{Recall} = \frac{TP}{TP+FN}, \qquad
-  F1 = 2 \frac{\text{Precision} \times \text{Recall}}
-           {\text{Precision} + \text{Recall}},
+  P = \frac{TP}{TP+FP}, \qquad R = \frac{TP}{TP+FN}, \qquad
+  F_1 = 2 \frac{P \times R}{P+R},
   \label{eq:pr}
 \end{equation}
-counting correctly identified, incorrectly identified and missed items. For
-assistant responses, citation validity ($CV$) and unsupported claim rate
-($UCR$) are:
+counting correct, incorrect, and missed items. The citation validity ($CV$)
+and unsupported claims rate ($UCR$) of assistant responses are:
 \begin{equation}
   CV = \frac{\text{Valid Citations}}{\text{All Citations}} \times 100 ,
   \qquad
   UCR = \frac{\text{Unsupported Claims}}{\text{All Claims}} \times 100 .
   \label{eq:citation}
 \end{equation}
-A citation is valid when it points to a record in the same case whose locator
-resolves; a claim is unsupported when review finds no cited record supporting
-it. Performance uses per-stage time, API response time, memory, CPU and any GPU
-use as scenario sizes increase.
+The validity of citations will be ensured when the citation record will be from 
+the same record of the case. Unsubstantiated statements will be created when there 
+will not be any supporting record for the cited record. The performance indicators 
+include time taken in each phase, time taken in API call, memory, CPU, and GPU.
 
 \section{Test Scenarios}
 Table~\ref{tab:scenarios} lists the proposed scenarios; expected outputs are
 defined in ground truth before each run.
 
 \begin{table}[H]
-  \caption{Proposed synthetic test scenarios and the subsystems they test.}
+  \caption{Synthetic test scenarios proposed and the subsystems tested by them.}
   \label{tab:scenarios}
   \centering
   \begingroup
@@ -111,46 +111,43 @@ defined in ground truth before each run.
     \hline
     \textbf{No.} & \textbf{Scenario} & \textbf{Subsystem tested} \\
     \hline
-    1 & Records containing consistent identifiers & Ingestion, parsing, normalization, extraction \\
+    1 & Unique record identifiers & Ingestion, parsing, normalizing, extraction \\
     \hline
-    2 & Different entities with similar names & Entity extraction, entity resolution, review queue \\
+    2 & Entities with similar names & Extraction of entities, entity resolution, review queue \\
     \hline
-    3 & Records with missing identifiers & Entity resolution, uncertainty representation \\
+    3 & Records lacking identifiers & Entity resolution, uncertainty representation \\
     \hline
-    4 & Records with conflicting attributes & Entity resolution, contradiction analysis \\
+    4 & Records having inconsistent attributes' values & Entity resolution, contradiction analysis \\
     \hline
-    5 & Multiple sources describing the same event & Event extraction, relationship identification, timeline \\
+    5 & Sources with multiple descriptions of the same event & Extraction of events, relationship extraction, timeline \\
     \hline
-    6 & Inconsistent timestamps and time zones & Normalization, timeline reconstruction \\
+    6 & Inconsistencies of time stamps and time zone differences & Normalizing, timelines \\
     \hline
-    7 & Conflicting witness statements and machine records & Rule-based analysis, contradiction detection \\
+    7 & Contradictory testimonies given by witnesses and machine loggings & Rule-based approach to analysis, contradiction analysis \\
     \hline
-    8 & Incomplete evidence with expected records missing & Evidence-gap identification \\
+    8 & Missing evidence at the places, where there should be an evidence & Missing evidence \\
     \hline
-    9 & Multiple events involving shared devices or accounts & Evidence graph, relationship identification \\
+    9 & Evidence associated with common devices or accounts & Graph of evidences \\
     \hline
-    10 & Malformed or unsupported file formats & Ingestion validation, parser error handling, audit records \\
+    10 & Unsupportable file formats & Ingestion validation, parsing error checking, auditing \\
     \hline
   \end{tabularx}
   \endgroup
 \end{table}
 
 \section{Performance Testing}
-Per-stage time, API response time and resource use are recorded as evidence
-volume increases to identify practical limits, establishing volumes workable on
-test hardware rather than enterprise scalability.
+Duration time of phases is measured as well as the API response time, and its
+resource usage based on the increasing volume of data to evaluate actual limitations and
+see how much data can be actually tested.
 
-\section{Traceability and AI Reliability}
-Traceability is checked by sampling derived items and following links to the
-original file and locator, confirming existence, matching digest and resolving
-locator. For AI responses, evaluation checks citation existence, claim support and
-separation of observations from inferences. Deterministic steps are re-run to
-confirm reproducibility.
+\section{AI Traceability and Reliability}
+Traceability is made through sampling and tracing it back to the original file and the
+locator. Existence, matching, and resolution of locators is performed. As far as AI response
+assessment goes, citation existence, claims assessment and observations vs inference are performed.
 
 \section{Limitations of Evaluation}
-Synthetic data cannot represent every real scenario, and the generator encodes
-team assumptions, which may introduce bias. Results depend on ground-truth
-quality, and predefined scenarios may favour logic designed alongside them.
-Local results do not establish performance at larger scale; real-world use
-requires independent data, practitioner review and oversight, and the results
-will not establish forensic validation or legal suitability.
+All practical situations are not taken into account when designing the synthetic 
+data. Apart from that, some assumptions are also included in the process of generation 
+of synthetic data which could cause bias. It depends on the ground truth. The designed 
+scenarios could also be biased because of their logic. Local results will never 
+indicate scalability in real life.
