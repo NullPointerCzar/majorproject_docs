@@ -15,5 +15,5 @@
 *.synctex(busy)
 *.toc
 _minted/
-_minted-*
-main.pdf
+_minted-*/
+Forensiq/main.pdf
