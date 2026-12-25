@@ -47,31 +47,27 @@
 
 \chapter*{Abstract}
 \addcontentsline{toc}{chapter}{\numberline{}Abstract}
-Digital investigations frequently involve evidence spread across documents,
-emails, server and access logs, location exports, calendar and contact records
-and image metadata. These sources describe overlapping people, devices,
-accounts, locations and events, but they use different formats and
-inconsistent identifiers, and their timestamps may be incomplete or uncertain.
-Manually inspecting such material, deciding which records refer to the same
-entity and reconstructing a consistent sequence of events is slow and
-error-prone. This proposal presents Forensiq, a web-based, AI-assisted
-platform for processing, correlating and exploring multi-source digital
-evidence. Forensiq is planned as a modular monolithic application, with a React
-and TypeScript interface, a Python FastAPI backend and background workers for
-long-running parsing and analysis. The platform is organised around six
-functional areas: case management; evidence ingestion, preservation and
-hashing; format-aware parsing and normalization; entity and event extraction
-with entity resolution and relationship identification; an evidence graph,
-timeline reconstruction and rule-based and machine-learning analysis; and an
-investigation assistant that retrieves evidence through controlled tools and
-returns responses with source references. Development and evaluation will use
-exclusively synthetic investigation scenarios produced by a separate evidence
-generator that keeps ground-truth information isolated from the operational
-pipeline. Evaluation will assess functional correctness, entity and
-relationship extraction, citation validity, unsupported claim rate and
-processing time. The expected outcome is an integrated, traceable prototype
-that helps an investigator organise heterogeneous evidence, and a clear
-statement of the platform's technical and practical limitations.
+The investigation of digital evidence usually involves looking for evidence stored 
+in several different kinds of documents, emails, server/access logs, location dumps,
+calendar entries, contact lists, as well as metadata of images. Those contain 
+information about the same people, places, devices, and events; but the way they 
+describe each of them varies with different identifiers that lack even the date/time stamps. Analyzing all that evidence manually, connecting similar records into a unified timeline, is rather difficult.
+This idea proposes creating a solution – a web-based tool called Forensiq.
+The Forensiq application is going to be a modular monolithic software with a React and
+TypeScript front-end and Python FastAPI back-end that will perform background
+processing of evidence parsing and analysis. The system will have six functional modules:
+case management, ingestion and preservation and hashing of the evidence; format-aware
+parsing and normalization of the evidence; entity and event extraction with entity
+resolution and relation detection; evidence graph, timeline construction and analysis
+using rule-based and machine learning techniques; and investigation assistant that will
+extract evidence using controlled tools and provide answers with citations.
+Development and evaluation of the application will be done on the basis of synthetic
+investigation scenarios generated with another piece of software for generating evidence,
+providing separation of ground truth evidence and processing pipeline. The evaluation will
+cover functional correctness of the application, quality of entity and relationships
+extraction, citations correctness, number of unsubstantiated claims and processing time.
+The outcome is going to be the prototype of the system of evidence organization for an
+investigator and its limitations.
 
 \tableofcontents
 \listoffigures
