@@ -15,4 +15,5 @@
 *.synctex(busy)
 *.toc
 _minted/
-_minted-*/
+_minted-*
+main.pdf
