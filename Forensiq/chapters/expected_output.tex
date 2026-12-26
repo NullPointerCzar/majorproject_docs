@@ -3,29 +3,23 @@ The project delivers an integrated Forensiq prototype with its generation and
 evaluation material.
 
 \section{Core Deliverables}
-Core outputs are a React/TypeScript and Python FastAPI platform with case
-management, archive-validated ingestion, unchanged originals with SHA-256
-hashes, staged parsing and normalization with locators and warnings;
-entity/event extraction, entity resolution with review, evidence-supported
-relationships and an interactive graph; timeline reconstruction and
-contradiction and gap analysis; an AI interface with read-only tools, citation
-verification, reporting and audit history; a synthetic generator with separate
-ground truth; tests, documentation and evaluation results (Section~4.8).
-
-\section{Extended Outputs}
-Optional additions are DBSCAN and Isolation Forest leads, extended format
-support, semantic retrieval with pgvector, and audio/video metadata extraction
-using FFmpeg.
+Core outputs is an application developed in FastAPI, React/TypeScript and Python.
+cases. The management, archive-validated ingestion, and unchanged originals with
+parsed and normalized text with locators and warning, hashes;
+There are currently two main approaches to extract entities and events from the text, which are the two core tasks of this task. entity/event extraction, entity resolution (with review) is currently two major approaches to extract entities and events.
+Reconstructing a timeline and Answering the question of
+By learning through contradiction and gap analysis, one can learn what could be improved, what one could,
+Get citations. verification, reporting and audit Help with AI interface with tools that can only read
+A synthetic generator containing separate Tests, documentation and evaluation results: history
+(Section 4.8), ground truth.
 
 \section{Conclusion}
-Digital investigations involve heterogeneous evidence and inconsistent
-identifiers; individual techniques exist, but combining them with traceable
-support remains hard. Forensiq integrates preservation, parsing and
-normalization, entity and relationship intelligence, graph and timeline views,
-analytical modules, and an AI interface constrained to read-only tools and
-verified citations.
-
-Evaluation uses synthetic scenarios with external ground truth, measuring
-correctness, relationship quality, citations and performance. The contribution is the design, implementation and systematic
-evaluation of an integrated, traceable platform; no results are claimed yet
-and professional judgement remains essential.
+The characteristics of digital investigations are linked with heterogeneous evidence and inconsistent in-
+In the case of dividual techniques, there is no identifier and support is still difficult. Forensiq integrates
+preservation, parsing and Normalizations, entity and relationship intelligence, graph
+All the views needed to read only, timeline views, analytical modules and an AI interface.
+Verified citations and tools.
+Evaluation uses artificially created scenarios with external truth and computes the correlation between the output of the evaluation and the ground truth.
+rectness, quality of the relationship, citations and performance. The contribution is the design,
+implementation and systematic Assessment of an integrated, traceable platform - No re-
+sults announced as yet However, and professional judgement is still crucial.
